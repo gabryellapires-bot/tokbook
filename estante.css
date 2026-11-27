@@ -516,7 +516,7 @@ button.buy { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 }
 
 .catalog-page { height: auto; }
-.catalog-page .bookcase { grid-template-rows: clamp(.9rem, 4svh, 2.1rem) repeat(8, minmax(9.4rem, 1fr)); }
+.catalog-page .bookcase { grid-template-rows: clamp(.9rem, 4svh, 2.1rem) repeat(11, minmax(9.4rem, 1fr)); }
 .catalog-page .books .book-spine { padding-block: clamp(.12rem, .8svh, .45rem); }
 .catalog-page .book-spine::before, .catalog-page .book-spine::after { display: none; }
 #favorite-book {
@@ -586,3 +586,32 @@ button.buy { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 .book-spine[data-book="rainha-das-sombras"] { --binding: #373f51; }
 .book-spine[data-book="rainha-vermelha"] { --binding: #a0aebe; }
 .book-spine[data-book="espada-de-vidro"] { --binding: #687f94; }
+.book-spine[data-book="apenas-amigos-abby"] { --binding: #4699b3; }
+.book-spine[data-book="playboy-irresistivel"] { --binding: #414b49; }
+.book-spine[data-book="paixao-irresistivel"] { --binding: #81456c; }
+.book-spine[data-book="simplesmente-acontece"] { --binding: #a98771; }
+.book-spine[data-book="ps-eu-te-amo"] { --binding: #247e9c; }
+.book-spine[data-book="a-vez-da-minha-vida"] { --binding: #c7ae7f; --lettering: #232b38; }
+.book-spine[data-book="duque-e-eu"] { --binding: #497b9d; }
+.book-spine[data-book="visconde-me-amava"] { --binding: #637950; }
+.book-spine[data-book="perfeito-cavalheiro"] { --binding: #664d76; }
+.book-spine[data-book="segredos-colin"] { --binding: #375a75; }
+.book-spine[data-book="para-sir-phillip"] { --binding: #54748f; }
+.book-spine[data-book="conde-enfeiticado"] { --binding: #62744f; }
+.book-spine[data-book="beijo-inesquecivel"] { --binding: #946437; }
+.book-spine[data-book="caminho-do-altar"] { --binding: #90b9c1; --lettering: #232b38; }
+.book-spine[data-book="e-viveram-felizes"] { --binding: #b5b88e; --lettering: #232b38; }
+.book-spine[data-book="prometida"] { --binding: #ad5775; }
+.book-spine[data-book="mentira-perfeita"] { --binding: #80bfd3; --lettering: #232b38; }
+.book-spine[data-book="amor-sob-encomenda"] { --binding: #317aa2; }
+.book-spine[data-book="fani-terra-rainha"] { --binding: #a797a0; --lettering: #232b38; }
+.book-spine[data-book="roteiro-fani"] { --binding: #95adb8; --lettering: #232b38; }
+.book-spine[data-book="fani-final-feliz"] { --binding: #a292a5; --lettering: #232b38; }
+.book-spine[data-book="amigas-para-sempre"] { --binding: #b8a78c; --lettering: #232b38; }
+.book-spine[data-book="menina-roubava-livros"] { --binding: #c9ced3; --lettering: #232b38; }
+.book-spine[data-book="jantar-secreto"] { --binding: #d2c5bf; --lettering: #232b38; }
+.book-spine[data-book="suicidas"] { --binding: #6b537d; }
+.book-spine[data-book="paciente-silenciosa"] { --binding: #bbaa7f; --lettering: #232b38; }
+.book-spine[data-book="a-empregada"] { --binding: #353840; }
+.book-spine[data-book="gelo-e-estrelas"] { --binding: #405c9d; }
+.book-spine[data-book="felizes-para-sempre"] { --binding: #a99cc2; --lettering: #232b38; }
