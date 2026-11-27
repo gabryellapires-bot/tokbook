@@ -8,6 +8,8 @@
 <link rel="stylesheet" href="estante.css">
 <script src="estante.js" defer></script>
 <link rel="stylesheet" href="marca.css">
+<link rel="stylesheet" href="cursor.css">
+<script src="cursor.js" defer></script>
 </head>
 <body class="catalog-page">
 <header class="top">
@@ -691,7 +693,8 @@
       </div>
     </fieldset>
     <label for="opinion">Sua opinião</label>
-    <textarea id="opinion" rows="3" maxlength="2000"></textarea>
+    <textarea id="opinion" rows="3" maxlength="2000" aria-describedby="review-privacy"></textarea>
+    <p id="review-privacy" class="review-privacy">Sua avaliação e opinião são salvas só neste navegador.</p>
     <div class="review-actions"><button class="buy" type="submit">Salvar avaliação</button><a class="buy amazon-link"></a><button type="button" id="add-current-book" hidden>Adicionar à minha estante</button><button type="button" id="remove-book" hidden>Remover da minha estante</button></div>
     <p class="review-status" role="status"></p>
   </form>

@@ -557,3 +557,5 @@ button.buy { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 .book-spine[data-book="selecao"] { --binding: #42738e; }
 .book-spine[data-book="elite"] { --binding: #a14a54; }
 .book-spine[data-book="escolha"] { --binding: #c9d6de; --lettering: #232b38; }
+
+.review-privacy { margin: 0; color: #3d536e; font-size: .88rem; }

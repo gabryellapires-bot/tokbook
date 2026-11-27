@@ -1,0 +1,25 @@
+@media (any-hover: hover) and (any-pointer: fine) {
+  html[data-moon-cursor], html[data-moon-cursor] * {
+    cursor: url("lua-cursor.png") 12 12, auto !important;
+  }
+}
+
+.cursor-star {
+  position: fixed;
+  z-index: 100;
+  pointer-events: none;
+  color: #f5e7b0;
+  font: .52rem/1 Georgia, serif;
+  text-shadow: 0 0 2px #344a6f, 0 0 5px #b9d4ff;
+  animation: cursor-sparkle 420ms ease-out both;
+}
+
+@keyframes cursor-sparkle {
+  from { opacity: .72; transform: translate(-50%, -50%) scale(.65); }
+  30% { opacity: .85; transform: translate(-45%, -90%) scale(1); }
+  to { opacity: 0; transform: translate(var(--star-drift), -175%) rotate(35deg) scale(.25); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-star { display: none; }
+}

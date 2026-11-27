@@ -283,6 +283,7 @@ async function openBook(book, fromSpine) {
   const link = detail.querySelector('.amazon-link');
   link.href = book.url;
   link.textContent = book.linkLabel ?? 'Buscar na Amazon';
+  ratings = stored('reviews', ratings);
   const current = ratings[book.id] ?? {};
   for (const star of review.querySelectorAll('input[name="rating"]')) star.checked = Number(star.value) === current.stars;
   review.querySelector('textarea').value = current.opinion ?? '';
@@ -292,15 +293,26 @@ async function openBook(book, fromSpine) {
   detail.showModal();
 }
 
+function saveReview() {
+  const stars = Number(new FormData(review).get('rating'));
+  const opinion = review.querySelector('textarea').value;
+  ratings = stored('reviews', ratings);
+  if (stars || opinion.trim()) ratings[activeBook.id] = { stars, opinion };
+  else delete ratings[activeBook.id];
+  const message = save('reviews', ratings)
+    ? 'Avaliação salva neste navegador.' : 'O navegador não conseguiu salvar sua avaliação.';
+  const status = review.querySelector('.review-status');
+  if (status.textContent !== message) status.textContent = message;
+}
+
 review.addEventListener('submit', event => {
   event.preventDefault();
-  const stars = Number(new FormData(review).get('rating'));
-  const opinion = review.querySelector('textarea').value.trim();
-  if (stars || opinion) ratings[activeBook.id] = { stars, opinion };
-  else delete ratings[activeBook.id];
-  review.querySelector('.review-status').textContent = save('reviews', ratings)
-    ? 'Avaliação salva neste navegador.' : 'O navegador não conseguiu salvar sua avaliação.';
+  saveReview();
 });
+review.addEventListener('change', event => {
+  if (event.target.name === 'rating') saveReview();
+});
+review.querySelector('textarea').addEventListener('input', saveReview);
 
 document.querySelector('#add-current-book').addEventListener('click', () => {
   if (savePersonalBook(activeBook)) {
