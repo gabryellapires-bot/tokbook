@@ -85,13 +85,13 @@ h1 { margin: .1em 0 .2em; font: 700 clamp(1.75rem, min(6vw, 8svh), 4.5rem)/1.05 
   line-height: 1;
 }
 .star-ornament { align-self: center; text-shadow: 2px 3px 0 #bfcee0; }
-.moon-ornament {
-  width: 1.05em;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  box-shadow: inset .23em -.08em #72a3cd, inset .25em -.1em #4779aa;
-  transform: rotate(-20deg);
+.moon-ornament, .constellation-moon {
+  width: 1.2em;
+  height: 1.2em;
+  vertical-align: middle;
+  filter: drop-shadow(0 1px 2px #36597670);
 }
+
 .cloud-ornament {
   position: relative;
   width: 1.5em;
@@ -615,3 +615,14 @@ button.buy { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 .book-spine[data-book="a-empregada"] { --binding: #353840; }
 .book-spine[data-book="gelo-e-estrelas"] { --binding: #405c9d; }
 .book-spine[data-book="felizes-para-sempre"] { --binding: #a99cc2; --lettering: #232b38; }
+
+.drop-insertion {
+  position: fixed;
+  z-index: 19;
+  width: 3px;
+  transform: translateX(-50%);
+  border-radius: 3px;
+  background: #194983;
+  box-shadow: 0 0 0 1px #e8f5ff, 0 0 7px #76b3f5;
+  pointer-events: none;
+}

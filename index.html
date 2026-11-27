@@ -8,7 +8,7 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
 :root{color-scheme:dark;--ink:#f7f3ff;--soft:#c3cbe4;--accent:#d8c9ff;--line:#344264}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#080f23;color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.6}a{color:inherit}header,section,footer{padding-inline:max(6vw,calc((100vw - 1120px)/2))}header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#090f22}.brand{font:700 1.55rem "Playfair Display",Georgia,serif;text-decoration:none}.brand span{color:var(--accent);margin-right:.45rem}nav a{text-underline-offset:5px}.hero{position:relative;isolation:isolate;overflow:hidden;text-align:center;min-height:max(510px,calc(100svh - 147px));display:grid;place-items:center;padding-block:76px;background:radial-gradient(ellipse at 50% 80%,#33457d 0%,#1a2853 36%,#090f24 80%)}.sky{position:absolute;inset:0;z-index:-1;overflow:hidden}.sky span{position:absolute;border-radius:50%;background:#e1e5ff;box-shadow:0 0 8px #bccaff}.moon{position:absolute;z-index:-1;width:104px;aspect-ratio:1;border-radius:50%;top:54px;right:15%;background:radial-gradient(circle at 31% 31%,#f9f5ff,#b9c7ff 64%,#8296d3);box-shadow:0 0 65px #97adff6b;opacity:.68}.hero h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.07;margin:0}.hero h1{font-size:clamp(3.1rem,8vw,7.4rem);letter-spacing:-.065em}.hero em{display:block;color:#d4d6ff;font-weight:600}.hero p{color:#ecedff;font-size:1.125rem;margin:1.4rem 0 1.65rem}.button{display:inline-block;background:#e4dcff;color:#15183a;border-radius:999px;padding:.7rem 1.45rem;text-decoration:none;font-weight:700}.button:hover{background:#fff}footer{border-top:1px solid var(--line);padding-block:24px;color:var(--soft)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#080f23;color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.6}a{color:inherit}header,section,footer{padding-inline:max(6vw,calc((100vw - 1120px)/2))}header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#090f22}.brand{font:700 1.55rem "Playfair Display",Georgia,serif;text-decoration:none}.brand span{color:var(--accent);margin-right:.45rem}nav a{text-underline-offset:5px}.hero{position:relative;isolation:isolate;overflow:hidden;text-align:center;min-height:max(510px,calc(100svh - 147px));display:grid;place-items:center;padding-block:76px;background:radial-gradient(ellipse at 50% 80%,#33457d 0%,#1a2853 36%,#090f24 80%)}.sky{position:absolute;inset:0;z-index:-1;overflow:hidden}.sky span{position:absolute;border-radius:50%;background:#e1e5ff;box-shadow:0 0 8px #bccaff}.moon{position:absolute;z-index:-1;width:104px;aspect-ratio:1;border-radius:50%;top:54px;right:15%;height:auto;filter:drop-shadow(0 0 24px #9ab7f59e);opacity:.88}.hero h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.07;margin:0}.hero h1{font-size:clamp(3.1rem,8vw,7.4rem);letter-spacing:-.065em}.hero em{display:block;color:#d4d6ff;font-weight:600}.hero p{color:#ecedff;font-size:1.125rem;margin:1.4rem 0 1.65rem}.button{display:inline-block;background:#e4dcff;color:#15183a;border-radius:999px;padding:.7rem 1.45rem;text-decoration:none;font-weight:700}.button:hover{background:#fff}footer{border-top:1px solid var(--line);padding-block:24px;color:var(--soft)}
 :focus-visible{outline:3px solid #e1ceff;outline-offset:4px}
 @media(max-width:760px){.hero{min-height:455px}.moon{width:65px;right:12%;top:40px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -23,14 +23,14 @@ header nav{align-items:center}
 <script src="cursor.js" defer></script>
 </head>
 <body id="inicio">
-<header><a class="brand" href="#inicio"><span class="moon-bookmark" aria-hidden="true">☾</span>Tokbook</a><nav aria-label="Navegação principal"><a href="estante.html">Estante</a><a href="favoritos.html">Favoritos</a><a class="search-link" href="estante.html?pesquisar" aria-label="Pesquisar livros" title="Pesquisar livros"></a></nav></header>
+<header><a class="brand" href="#inicio"><img class="brand-moon" src="lua-crescente.png" width="24" height="24" alt="">Tokbook</a><nav aria-label="Navegação principal"><a href="estante.html">Estante</a><a href="favoritos.html">Favoritos</a><a class="search-link" href="estante.html?pesquisar" aria-label="Pesquisar livros" title="Pesquisar livros"></a></nav></header>
 <main>
 <section class="hero" aria-labelledby="titulo">
-<div class="sky" aria-hidden="true"></div><div class="moon" aria-hidden="true"></div>
+<div class="sky" aria-hidden="true"></div><img class="moon" src="lua-cheia.png" width="104" height="104" alt="">
 <div><h1 id="titulo">Histórias sob <em>as estrelas</em></h1><p>Livros para ler quando o mundo lá fora desacelera.</p><a class="button" href="estante.html">Explorar a estante</a></div>
 </section>
 </main>
-<footer>Tokbook</footer>
+<footer>Tokbook <span aria-hidden="true">·</span> <a href="creditos-lua.txt">Créditos da lua</a></footer>
 <script>
 const sky = document.querySelector('.sky');
 let seed = 42;

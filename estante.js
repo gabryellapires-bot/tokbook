@@ -93,16 +93,25 @@ function drawOrder() {
   }
 }
 
-function swap(first, second) {
+function moveBook(first, second, mode = 'swap') {
   const list = favoritesPage ? favoriteBooks : order;
   const key = item => favoritesPage ? item.id : item;
   const a = list.findIndex(item => key(item) === first);
   const b = list.findIndex(item => key(item) === second);
   if (a < 0 || b < 0 || a === b) return;
-  [list[a], list[b]] = [list[b], list[a]];
+  if (mode === 'swap') {
+    [list[a], list[b]] = [list[b], list[a]];
+  } else {
+    const destination = b + (mode === 'after' ? 1 : 0) - (a < b ? 1 : 0);
+    if (destination === a) return;
+    const [book] = list.splice(a, 1);
+    list.splice(destination, 0, book);
+  }
   const saved = save(favoritesPage ? 'favorites' : 'order', list);
   drawOrder();
-  orderStatus.textContent = saved ? 'Livros trocados nesta estante.' : 'Ordem alterada nesta sessão. O navegador não conseguiu salvar.';
+  orderStatus.textContent = !saved
+    ? 'Ordem alterada nesta sessão. O navegador não conseguiu salvar.'
+    : mode === 'swap' ? 'Livros trocados nesta estante.' : 'Livro encaixado na nova posição.';
   [...bookcase.querySelectorAll('[data-book]')].find(button => button.dataset.book === first)?.focus();
 }
 
@@ -138,7 +147,48 @@ function startDrag(current) {
   document.body.append(ghost);
   current.ghost = ghost;
   current.button.classList.add('drag-origin');
-  orderStatus.textContent = 'Arraste até outra lombada.';
+  const indicator = document.createElement('span');
+  indicator.className = 'drop-insertion';
+  indicator.setAttribute('aria-hidden', 'true');
+  indicator.hidden = true;
+  document.body.append(indicator);
+  current.indicator = indicator;
+  orderStatus.textContent = 'Arraste sobre uma lombada ou entre duas.';
+}
+
+function dropAt(x, y, source) {
+  const element = document.elementFromPoint(x, y);
+  const row = element?.closest('.books');
+  if (!row || !bookcase.contains(row)) return null;
+
+  const spine = element.closest('[data-book]');
+  if (spine === source) return null;
+  if (spine) {
+    const rect = spine.getBoundingClientRect();
+    const edge = Math.min(rect.width * .26, 15);
+    const mode = x < rect.left + edge ? 'before' : x > rect.right - edge ? 'after' : 'swap';
+    return { spine, rect, mode };
+  }
+
+  const rowSpines = [...row.querySelectorAll('[data-book]')].filter(button => button !== source);
+  if (!rowSpines.length) return null;
+  const target = rowSpines.find(button => x < button.getBoundingClientRect().left);
+  const targetSpine = target ?? rowSpines.at(-1);
+  return { spine: targetSpine, rect: targetSpine.getBoundingClientRect(), mode: target ? 'before' : 'after' };
+}
+
+function showDrop(current, drop) {
+  current.target?.classList.remove('drop-target');
+  current.target = drop?.mode === 'swap' ? drop.spine : undefined;
+  current.target?.classList.add('drop-target');
+  current.indicator.hidden = !drop || drop.mode === 'swap';
+  if (current.indicator.hidden) return;
+  const x = drop.mode === 'before' ? drop.rect.left - 1 : drop.rect.right + 1;
+  Object.assign(current.indicator.style, {
+    left: x + 'px',
+    top: drop.rect.top + 'px',
+    height: drop.rect.height + 'px'
+  });
 }
 
 bookcase.addEventListener('pointermove', event => {
@@ -149,10 +199,7 @@ bookcase.addEventListener('pointermove', event => {
   if (!current.ghost && Math.hypot(dx, dy) >= 8) startDrag(current);
   if (!current.ghost) return;
   current.ghost.style.transform = 'translate(' + dx + 'px,' + dy + 'px) rotate(-6deg)';
-  const target = document.elementFromPoint(event.clientX, event.clientY)?.closest('.bookcase [data-book]');
-  current.target?.classList.remove('drop-target');
-  current.target = target !== current.button ? target : undefined;
-  current.target?.classList.add('drop-target');
+  showDrop(current, dropAt(event.clientX, event.clientY, current.button));
 });
 
 function finishDrag(event, dropped) {
@@ -162,11 +209,12 @@ function finishDrag(event, dropped) {
   gesture = undefined;
   if (!current.ghost) return;
   ignoreClick = true;
-  const target = dropped && document.elementFromPoint(event.clientX, event.clientY)?.closest('.bookcase [data-book]');
+  const target = dropped && dropAt(event.clientX, event.clientY, current.button);
   current.ghost.remove();
+  current.indicator.remove();
   current.button.classList.remove('drag-origin');
   current.target?.classList.remove('drop-target');
-  if (target && target !== current.button) swap(current.button.dataset.book, target.dataset.book);
+  if (target) moveBook(current.button.dataset.book, target.spine.dataset.book, target.mode);
   else orderStatus.textContent = 'Movimento cancelado.';
 }
 
@@ -185,7 +233,10 @@ bookcase.addEventListener('keydown', event => {
   const target = event.key === 'ArrowLeft' || event.key === 'ArrowRight'
     ? siblings[siblings.indexOf(button) + (event.key === 'ArrowLeft' ? -1 : 1)]
     : nearbyBooks?.[Math.min(column, nearbyBooks.length - 1)];
-  if (target) swap(button.dataset.book, target.dataset.book);
+  if (target) {
+    const backwards = event.key === 'ArrowLeft' || event.key === 'ArrowUp';
+    moveBook(button.dataset.book, target.dataset.book, event.shiftKey ? (backwards ? 'before' : 'after') : 'swap');
+  }
 });
 
 function setCover(image, url) {
