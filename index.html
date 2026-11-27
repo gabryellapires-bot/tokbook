@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Conheça os três livros em destaque na estante literária do Tokbook.">
+<title>Tokbook — Histórias sob as estrelas</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap');
+:root{color-scheme:dark;--ink:#f7f3ff;--soft:#c3cbe4;--accent:#d8c9ff;--line:#344264}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#080f23;color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.6}a{color:inherit}header,section,footer{padding-inline:max(6vw,calc((100vw - 1120px)/2))}header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#090f22}.brand{font:700 1.55rem "Playfair Display",Georgia,serif;text-decoration:none}.brand span{color:var(--accent);margin-right:.45rem}nav a{text-underline-offset:5px}.hero{position:relative;isolation:isolate;overflow:hidden;text-align:center;min-height:510px;display:grid;place-items:center;padding-block:76px;background:radial-gradient(ellipse at 50% 80%,#33457d 0%,#1a2853 36%,#090f24 80%)}.sky{position:absolute;inset:0;z-index:-1;overflow:hidden}.sky span{position:absolute;border-radius:50%;background:#e1e5ff;box-shadow:0 0 8px #bccaff}.moon{position:absolute;z-index:-1;width:104px;aspect-ratio:1;border-radius:50%;top:54px;right:15%;background:radial-gradient(circle at 31% 31%,#f9f5ff,#b9c7ff 64%,#8296d3);box-shadow:0 0 65px #97adff6b;opacity:.68}.hero h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.07;margin:0}.hero h1{font-size:clamp(3.1rem,8vw,7.4rem);letter-spacing:-.065em}.hero em{display:block;color:#d4d6ff;font-weight:600}.hero p{color:#ecedff;font-size:1.125rem;margin:1.4rem 0 1.65rem}.button{display:inline-block;background:#e4dcff;color:#15183a;border-radius:999px;padding:.7rem 1.45rem;text-decoration:none;font-weight:700}.button:hover{background:#fff}.shelf{padding-block:64px 82px}.shelf h2{font-size:clamp(2.3rem,5vw,3.5rem);margin-bottom:1.6rem}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.card{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#101a33}.art{height:210px;display:grid;place-items:center;overflow:hidden}.rose{background:radial-gradient(ellipse,#b57998,#522c55)}.violet{background:radial-gradient(ellipse,#8178b5,#302f60)}.blue{background:radial-gradient(ellipse,#648da6,#294360)}.cover{width:104px;height:145px;display:grid;place-items:center;border:1px solid #ffffff60;border-left:6px solid #0004;border-radius:3px 6px 6px 3px;box-shadow:10px 15px 22px #10102170;transform:rotate(-7deg);font:3rem Georgia,serif;color:#fff2f5;background:#763f64}.violet .cover{background:#504a83;transform:rotate(6deg)}.blue .cover{background:#395d76;transform:rotate(-4deg)}.copy{padding:22px}.copy h3{font-size:1.52rem}.copy p{color:var(--soft);margin:.65rem 0 0}.copy .author{color:var(--accent);font-weight:700}footer{border-top:1px solid var(--line);padding-block:24px;color:var(--soft)}:focus-visible{outline:3px solid #e1ceff;outline-offset:4px}@media(max-width:760px){.grid{grid-template-columns:1fr}.hero{min-height:455px}.moon{width:65px;right:12%;top:40px}.shelf{padding-block:44px}.art{height:175px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="inicio">
+<header><a class="brand" href="#inicio"><span aria-hidden="true">✦</span>Tokbook</a><nav aria-label="Navegação principal"><a href="#estante">Estante</a></nav></header>
+<main>
+<section class="hero" aria-labelledby="titulo">
+<div class="sky" aria-hidden="true"></div><div class="moon" aria-hidden="true"></div>
+<div><h1 id="titulo">Histórias sob <em>as estrelas</em></h1><p>Três livros para ler quando o mundo lá fora desacelera.</p><a class="button" href="#estante">Explorar a estante</a></div>
+</section>
+<section class="shelf" id="estante" aria-labelledby="destaques">
+<h2 id="destaques">Livros em destaque</h2>
+<div class="grid">
+<article class="card"><div class="art rose" aria-hidden="true"><div class="cover">♡</div></div><div class="copy"><h3>Para Todos os Garotos que Já Amei</h3><p class="author">Jenny Han</p><p>Lara Jean escrevia cartas de amor para guardar. Quando elas chegam aos destinatários, seus sentimentos deixam de ser segredo.</p></div></article>
+<article class="card"><div class="art violet" aria-hidden="true"><div class="cover">☾</div></div><div class="copy"><h3>Um Ano Solitário</h3><p class="author">Alice Oseman</p><p>A rotina de Tori Spring muda quando um blog misterioso aparece e começa a interferir na vida da escola.</p></div></article>
+<article class="card"><div class="art blue" aria-hidden="true"><div class="cover">✉</div></div><div class="copy"><h3>A Última Carta</h3><p>Uma leitura para quem gosta de histórias em que escrever o que se sente pode mudar tudo.</p></div></article>
+</div>
+</section>
+</main>
+<footer>Tokbook</footer>
+<script>
+const sky = document.querySelector('.sky');
+let seed = 42;
+function random() {
+  seed = (seed * 16807) % 2147483647;
+  return seed / 2147483647;
+}
+for (let index = 0; index < 140; index++) {
+  const star = document.createElement('span');
+  const size = 1 + random() * 2;
+  star.style.cssText = `left:${random() * 100}%;top:${random() * 100}%;width:${size}px;height:${size}px;opacity:${0.24 + random() * 0.64}`;
+  sky.append(star);
+}
+</script>
+</body>
+</html>
