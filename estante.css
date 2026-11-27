@@ -516,7 +516,7 @@ button.buy { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 }
 
 .catalog-page { height: auto; }
-.catalog-page .bookcase { grid-template-rows: clamp(.9rem, 4svh, 2.1rem) repeat(6, minmax(9.4rem, 1fr)); }
+.catalog-page .bookcase { grid-template-rows: clamp(.9rem, 4svh, 2.1rem) repeat(7, minmax(9.4rem, 1fr)); }
 .catalog-page .books .book-spine { padding-block: clamp(.12rem, .8svh, .45rem); }
 .catalog-page .book-spine::before, .catalog-page .book-spine::after { display: none; }
 #add-current-book {
@@ -559,3 +559,13 @@ button.buy { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 .book-spine[data-book="escolha"] { --binding: #c9d6de; --lettering: #232b38; }
 
 .review-privacy { margin: 0; color: #3d536e; font-size: .88rem; }
+.book-spine[data-book="so-por-um-verao"] { --binding: #ad604c; }
+.book-spine[data-book="amor-e-outras-coisas"] { --binding: #99744b; }
+.book-spine[data-book="o-problema-do-paraiso"] { --binding: #498878; }
+.book-spine[data-book="romance-de-verao"] { --binding: #46839c; }
+.book-spine[data-book="vantagens-invisivel"] { --binding: #6e8153; }
+.book-spine[data-book="diario-paixao"] { --binding: #7a5260; }
+.book-spine[data-book="amor-recordar"] { --binding: #56758b; }
+.book-spine[data-book="melhor-de-mim"] { --binding: #887258; }
+.book-spine[data-book="assistente-vilao"] { --binding: #83394b; }
+.book-spine[data-book="divinos-rivais"] { --binding: #55536d; }
