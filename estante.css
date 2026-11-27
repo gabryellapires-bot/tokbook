@@ -277,3 +277,117 @@ h1 { font-size: clamp(1.65rem, min(5vw, 6svh), 3.65rem); }
 .book-spine[data-book="sem-amor"] { --binding: #79547f; }
 .book-spine[data-book="nao-e-como-nos-filmes"] { --binding: #514178; }
 .book-spine[data-book="um-ano-solitario"] { --binding: #262535; }
+
+[hidden] { display: none !important; }
+.top { flex-wrap: wrap; }
+.top nav { flex-wrap: wrap; gap: .35rem clamp(.55rem, 2vw, 1.2rem); }
+.search-toggle, .shelf-actions button, .search-results button, #remove-book {
+  color: var(--ink);
+  background: var(--pale-blue);
+  border: 1px solid #a9c3e1;
+  border-radius: 999px;
+  padding: .32rem .75rem;
+  font: inherit;
+  font-size: .88rem;
+  cursor: pointer;
+}
+.search-toggle:not(.add-books) {
+  position: relative;
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 0;
+}
+.search-toggle:not(.add-books)::before {
+  content: "";
+  position: absolute;
+  width: .66rem;
+  height: .66rem;
+  top: .44rem;
+  left: .44rem;
+  border: 2px solid;
+  border-radius: 50%;
+}
+.search-toggle:not(.add-books)::after {
+  content: "";
+  position: absolute;
+  width: .52rem;
+  height: 2px;
+  left: 1.09rem;
+  top: 1.28rem;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+.shelf-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem; margin-top: .35rem; }
+.shelf-actions button[aria-pressed="true"] { background: #285189; color: white; }
+.shelf-actions button:disabled, .search-results button:disabled { opacity: .65; cursor: default; }
+.intro .order-status:not(:empty) { margin-top: .25rem; font-size: .85rem; }
+.catalog-page .bookcase { grid-template-rows: clamp(.9rem, 4svh, 2.1rem) repeat(4, minmax(0, 1fr)); }
+.catalog-page .intro { padding-block: clamp(.24rem, 1.2svh, .65rem); }
+.catalog-page .constellation { display: none; }
+.books .book-spine.pulling { visibility: hidden; }
+.books .book-spine.selected { outline: 3px solid #1c4f9e; outline-offset: 2px; transform: translateY(-3px); z-index: 2; }
+.editing .book-spine { cursor: grab; }
+.book-flight {
+  position: fixed;
+  z-index: 10;
+  border-radius: 3px 6px 6px 3px;
+  border-right: 4px solid #f0e5d3;
+  box-shadow: 7px 8px 16px #1c18295c;
+  pointer-events: none;
+  transform-origin: left center;
+  overflow: hidden;
+}
+.book-flight img { display: block; width: 100%; height: 100%; object-fit: fill; }
+.review-form { display: grid; gap: .45rem; margin-top: 1rem; border-top: 1px solid #cbd9eb; padding-top: .8rem; }
+.review-form fieldset { padding: 0; border: 0; margin: 0; }
+.review-form legend, .review-form > label { font-weight: 700; }
+.rating { display: flex; margin: .15rem 0; }
+.rating label { position: relative; display: grid; place-items: center; width: 2.25rem; min-height: 2rem; cursor: pointer; font-size: 1.65rem; color: #596f89; }
+.rating label:has(input:checked), .rating label:has(~ label input:checked) { color: #976007; }
+.rating label:has(input:focus-visible) { outline: 2px solid #285fa1; outline-offset: 2px; }
+.rating input, .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.review-form textarea, .search-form input {
+  width: 100%;
+  min-width: 0;
+  color: var(--ink);
+  background: white;
+  border: 1px solid #9cb3cf;
+  border-radius: .5rem;
+  padding: .55rem .65rem;
+  font: inherit;
+}
+.review-form textarea { resize: vertical; }
+.review-actions { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; }
+button.buy { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.review-status, .search-status { color: #3d536e; min-height: 1.4em; margin: .25rem 0; }
+.book-details:has(.detail-cover[hidden]) { grid-template-columns: 1fr; }
+#pesquisa h2 { margin: 0 0 .75rem; font: 700 1.85rem/1.1 var(--serif); }
+.search-form > div { display: flex; align-items: stretch; gap: .45rem; margin-top: .25rem; }
+.search-form button { margin: 0; }
+.search-results { list-style: none; padding: 0; margin: 0; }
+.search-results li { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .55rem 0; border-top: 1px solid #d8e2ef; }
+.search-results li div { display: grid; }
+.search-results .result-title { padding: 0; border: 0; background: none; text-align: left; font-size: 1rem; font-weight: 700; text-decoration: underline; }
+.search-results li span { font-size: .88rem; color: #3d536e; }
+.personal-page { height: auto; }
+.personal-case { grid-template-rows: 2rem auto 1fr; }
+.empty-shelf { text-align: center; margin: 0; padding: 2rem 1rem; }
+.personal-books .books { height: clamp(8.5rem, 24svh, 14rem); }
+.personal-books .book { --binding: #315e96; }
+.personal-books .book:nth-child(3n + 1) { --binding: #864969; }
+.personal-books .book:nth-child(3n + 2) { --binding: #34766e; }
+@media (max-height: 430px) {
+  .catalog-page { height: auto; }
+  .catalog-page .books { min-height: 4.5rem; }
+}
+.book-spine[data-book="de-ferias"] { --binding: #a54365; }
+.book-spine[data-book="lugar-feliz"] { --binding: #9b3d6a; }
+.book-spine[data-book="leitura-de-verao"] { --binding: #ae5235; }
+.book-spine[data-book="equacao-perfeita"] { --binding: #3d6a80; }
+.book-spine[data-book="no-fundo"] { --binding: #3a5d8b; }
+.book-spine[data-book="amor-problematico"] { --binding: #855040; }
+.book-spine[data-book="os-dois-morrem"] { --binding: #363b63; }
+.book-spine[data-book="primeiro-a-morrer"] { --binding: #59477e; }
+.book-spine[data-book="depois-de-voce"] { --binding: #b9c8a6; --lettering: #232b38; }
+.book-spine[data-book="ultima-carta-amor"] { --binding: #518075; }
+.book-spine[data-book="ate-o-verao"] { --binding: #6b537b; }

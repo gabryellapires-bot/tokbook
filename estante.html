@@ -8,20 +8,22 @@
 <link rel="stylesheet" href="estante.css">
 <script src="estante.js" defer></script>
 </head>
-<body>
+<body class="catalog-page">
 <header class="top">
   <a class="brand" href="index.html"><span aria-hidden="true">✦</span> Tokbook</a>
-  <nav aria-label="Navegação principal"><a href="index.html">Início</a><a href="estante.html" aria-current="page">Estante</a></nav>
+  <nav aria-label="Navegação principal"><a href="index.html">Início</a><a href="estante.html" aria-current="page">Estante</a><a href="minha-estante.html">Criar minha estante</a><button class="search-toggle" type="button" aria-label="Pesquisar livros" title="Pesquisar livros"></button></nav>
 </header>
 <main>
   <div class="intro">
     <div class="constellation" aria-hidden="true">✦ <span>☾</span> ✧</div>
     <h1>Estante do Tokbook</h1>
-    <p>Escolha uma lombada para ver a sinopse e o link da Amazon.</p>
+    <p>Escolha uma lombada para ver ou avaliar o livro.</p>
+    <div class="shelf-actions"><button id="rearrange" type="button" aria-pressed="false">Reorganizar</button><button id="reset-order" type="button" hidden>Restaurar ordem</button></div>
+    <p class="order-status" role="status"></p>
   </div>
   <section class="bookcase" aria-label="Livros organizados pela cor da lombada">
     <div class="shelf-ornaments" aria-hidden="true"><span class="star-ornament">✦</span><span class="moon-ornament"></span><span class="cloud-ornament"></span></div>
-    <ul class="books warm" aria-label="Rosa, vermelho e amarelo">
+    <ul class="books" aria-label="Rosa e vermelho">
 <li class="book">
   <button class="book-spine" type="button" aria-haspopup="dialog" data-book="quase-inimigos" data-cover="capas/quase-inimigos.jpg"><span>Quase Inimigos</span></button>
   <template id="quase-inimigos">
@@ -76,7 +78,34 @@
     <a class="button buy" href="https://www.amazon.com.br/dp/655565399X" aria-label="Comprar A Razão do Amor na Amazon">Comprar na Amazon</a>
   </template>
 </li>
-<li class="book group-start">
+<li class="book">
+  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="de-ferias" data-cover="capas/de-ferias.jpg"><span>De Férias com Você</span></button>
+  <template id="de-ferias">
+    <h3>De Férias com Você</h3>
+    <p class="author">Emily Henry</p>
+    <p>Poppy e Alex fazem uma última viagem juntos na esperança de recuperar a amizade que perderam.</p>
+    <a class="button buy" href="https://www.amazon.com.br/dp/6559241181">Comprar na Amazon</a>
+  </template>
+</li>
+<li class="book">
+  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="lugar-feliz" data-cover="capas/lugar-feliz.jpg"><span>Lugar Feliz</span></button>
+  <template id="lugar-feliz">
+    <h3>Lugar Feliz</h3>
+    <p class="author">Emily Henry</p>
+    <p>Harriet e Wyn fingem que ainda estão juntos para passar uma última semana de férias com os amigos.</p>
+    <a class="button buy" href="https://www.amazon.com.br/dp/6559241890">Comprar na Amazon</a>
+  </template>
+</li>
+<li class="book">
+  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="leitura-de-verao" data-cover="capas/leitura-de-verao.jpg"><span>Leitura de Verão</span></button>
+  <template id="leitura-de-verao">
+    <h3>Leitura de Verão</h3>
+    <p class="author">Emily Henry</p>
+    <p>Dois escritores vizinhos, January e Gus, decidem trocar de gênero literário para tentar sair de um bloqueio criativo.</p>
+    <a class="button buy" href="https://www.amazon.com.br/dp/6559240630">Comprar na Amazon</a>
+  </template>
+</li>
+<li class="book">
   <button class="book-spine" type="button" aria-haspopup="dialog" data-book="farsa-na-espanha" data-cover="capas/farsa-na-espanha.jpg"><span>Uma Farsa de Amor na Espanha</span></button>
   <template id="farsa-na-espanha">
     <h3>Uma Farsa de Amor na Espanha</h3>
@@ -85,6 +114,17 @@
     <a class="button buy" href="https://www.amazon.com.br/dp/6555652977" aria-label="Comprar Uma Farsa de Amor na Espanha na Amazon">Comprar na Amazon</a>
   </template>
 </li>
+<li class="book">
+  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="amor-problematico" data-cover="capas/amor-problematico.jpg"><span>Um Amor Problemático de Verão</span></button>
+  <template id="amor-problematico">
+    <h3>Um Amor Problemático de Verão</h3>
+    <p class="author">Ali Hazelwood</p>
+    <p>Maya precisa conviver com Conor durante as férias e encarar a paixão antiga que tentava deixar para trás.</p>
+    <a class="button buy" href="https://www.amazon.com.br/dp/6555658231">Comprar na Amazon</a>
+  </template>
+</li>
+    </ul>
+    <ul class="books" aria-label="Amarelo e tons claros">
 <li class="book">
   <button class="book-spine" type="button" aria-haspopup="dialog" data-book="amor-teoricamente" data-cover="capas/amor-teoricamente.jpg"><span>Amor, Teoricamente</span></button>
   <template id="amor-teoricamente">
@@ -115,122 +155,6 @@
 <li class="book">
   <button class="book-spine" type="button" aria-haspopup="dialog" data-book="todos-os-garotos" data-cover="capas/todos-os-garotos.jpg"><span>Para Todos os Garotos que Já Amei</span></button>
   <template id="todos-os-garotos"><h3>Para Todos os Garotos que Já Amei</h3><p class="author">Jenny Han</p><p>Lara Jean escrevia cartas de amor para guardar. Quando elas chegam aos destinatários, seus sentimentos deixam de ser segredo.</p><a class="button buy" href="https://www.amazon.com.br/dp/8580577268" aria-label="Comprar Para Todos os Garotos que Já Amei na Amazon">Comprar na Amazon</a></template>
-</li>
-    </ul>
-    <ul class="books cool" aria-label="Azul e verde">
-<li class="book">
-  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="culpa-estrelas" data-cover="capas/culpa-estrelas.jpg"><span>A Culpa É das Estrelas</span></button>
-  <template id="culpa-estrelas">
-    <h3>A Culpa É das Estrelas</h3>
-    <p class="author">John Green</p>
-    <p>Hazel conhece Augustus num grupo de apoio e os dois viajam em busca de respostas sobre o livro favorito dela.</p>
-    <a class="button buy" href="https://www.amazon.com.br/dp/8580572266" aria-label="Comprar A Culpa É das Estrelas na Amazon">Comprar na Amazon</a>
-  </template>
-</li>
-<li class="book">
-  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="hipotese-do-amor" data-cover="capas/hipotese-do-amor.jpg"><span>A Hipótese do Amor</span></button>
-  <template id="hipotese-do-amor">
-    <h3>A Hipótese do Amor</h3>
-    <p class="author">Ali Hazelwood</p>
-    <p>Olive convence um professor a fingir ser seu namorado e acaba reavaliando o que sente por ele.</p>
-    <a class="button buy" href="https://www.amazon.com.br/dp/6555653302" aria-label="Comprar A Hipótese do Amor na Amazon">Comprar na Amazon</a>
-  </template>
-</li>
-<li class="book">
-  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="ps-ainda-amo-voce" data-cover="capas/ps-ainda-amo-voce.jpg"><span>P.S.: Ainda Amo Você</span></button>
-  <template id="ps-ainda-amo-voce">
-    <h3>P.S.: Ainda Amo Você</h3>
-    <p class="author">Jenny Han</p>
-    <p>Peter e Lara Jean deixam o namoro de mentira para trás quando uma antiga paixão reaparece.</p>
-    <a class="button buy" href="https://www.amazon.com.br/dp/8580578698" aria-label="Comprar P.S.: Ainda Amo Você na Amazon">Comprar na Amazon</a>
-  </template>
-</li>
-<li class="book">
-  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="quebrando-o-gelo" data-cover="capas/quebrando-o-gelo.jpg"><span>Quebrando o Gelo</span></button>
-  <template id="quebrando-o-gelo">
-    <h3>Quebrando o Gelo</h3>
-    <p class="author">Hannah Grace</p>
-    <p>Quando a pista de patinação precisa ser compartilhada, Anastasia e o capitão do time de hóquei passam a treinar no mesmo espaço.</p>
-    <a class="button buy" href="https://www.amazon.com.br/dp/6555323515" aria-label="Comprar Quebrando o Gelo na Amazon">Comprar na Amazon</a>
-  </template>
-</li>
-<li class="book">
-  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="verao-que-mudou" data-cover="capas/verao-que-mudou.jpg"><span>O Verão que Mudou Minha Vida</span></button>
-  <template id="verao-que-mudou">
-    <h3>O Verão que Mudou Minha Vida</h3>
-    <p class="author">Jenny Han</p>
-    <p>Belly passa mais um verão em Cousins Beach com Conrad e Jeremiah, mas a dinâmica entre eles começa a mudar.</p>
-    <a class="button buy" href="https://www.amazon.com.br/dp/8551004441" aria-label="Comprar O Verão que Mudou Minha Vida na Amazon">Comprar na Amazon</a>
-  </template>
-</li>
-<li class="book">
-  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="nick-e-charlie" data-cover="capas/nick-e-charlie.jpg"><span>Nick e Charlie</span></button>
-  <template id="nick-e-charlie">
-    <h3>Nick e Charlie</h3>
-    <p class="author">Alice Oseman</p>
-    <p>Com Nick prestes a ir para a universidade, os dois encaram a possibilidade de um namoro à distância.</p>
-    <a class="button buy" href="https://www.amazon.com.br/dp/8555342376" aria-label="Comprar Nick e Charlie na Amazon">Comprar na Amazon</a>
-  </template>
-</li>
-<li class="book group-start">
-  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="teto-para-dois" data-cover="capas/teto-para-dois.jpg"><span>Teto para Dois</span></button>
-  <template id="teto-para-dois">
-    <h3>Teto para Dois</h3>
-    <p class="author">Beth O’Leary</p>
-    <p>Tiffy e Leon dividem uma cama em horários diferentes e começam a se conhecer pelos bilhetes que deixam no apartamento.</p>
-    <a class="button buy" href="https://www.amazon.com.br/dp/8551005413" aria-label="Comprar Teto para Dois na Amazon">Comprar na Amazon</a>
-  </template>
-</li>
-<li class="book">
-  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="o-erro" data-cover="capas/o-erro.jpg"><span>O Erro</span></button>
-  <template id="o-erro">
-    <h3>O Erro</h3>
-    <p class="author">Elle Kennedy</p>
-    <p>Depois de O Acordo, a série Amores Improváveis acompanha o jogador John Logan e sua tentativa de conquistar uma segunda chance com Grace.</p>
-    <a class="button buy" href="https://www.amazon.com.br/dp/8584395725" aria-label="Comprar O Erro na Amazon">Comprar na Amazon</a>
-  </template>
-</li>
-<li class="book">
-  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="radio-silencio" data-cover="capas/radio-silencio.jpg"><span>Rádio Silêncio</span></button>
-  <template id="radio-silencio">
-    <h3>Rádio Silêncio</h3>
-    <p class="author">Alice Oseman</p>
-    <p>Frances faz amizade com o criador de seu podcast favorito e passa a questionar o futuro que planejou para si.</p>
-    <a class="button buy" href="https://www.amazon.com.br/dp/655532158X" aria-label="Comprar Rádio Silêncio na Amazon">Comprar na Amazon</a>
-  </template>
-</li>
-<li class="book">
-  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="heartstopper" data-cover="capas/heartstopper.jpg"><span>Heartstopper: Dois Garotos, Um Encontro</span></button>
-  <template id="heartstopper">
-    <h3>Heartstopper: Dois Garotos, Um Encontro</h3>
-    <p class="author">Alice Oseman</p>
-    <p>A amizade entre Charlie e Nick cresce quando eles passam a se conhecer melhor na escola.</p>
-    <a class="button buy" href="https://www.amazon.com.br/dp/8555341612" aria-label="Comprar Heartstopper: Dois Garotos, Um Encontro na Amazon">Comprar na Amazon</a>
-  </template>
-</li>
-<li class="book">
-  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="evelyn-hugo" data-cover="capas/evelyn-hugo.jpg"><span>Os Sete Maridos de Evelyn Hugo</span></button>
-  <template id="evelyn-hugo">
-    <h3>Os Sete Maridos de Evelyn Hugo</h3>
-    <p class="author">Taylor Jenkins Reid</p>
-    <p>Uma estrela de Hollywood escolhe uma jornalista pouco conhecida para contar a verdade sobre sua vida.</p>
-    <a class="button buy" href="https://www.amazon.com.br/dp/8584391509" aria-label="Comprar Os Sete Maridos de Evelyn Hugo na Amazon">Comprar na Amazon</a>
-  </template>
-</li>
-    </ul>
-    <ul class="books soft" aria-label="Tons claros, roxo e preto">
-<li class="book">
-  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="tudo-inacabado" data-cover="capas/tudo-inacabado.jpg"><span>Tudo que Deixamos Inacabado</span></button>
-  <template id="tudo-inacabado">
-    <h3>Tudo que Deixamos Inacabado</h3>
-    <p class="author">Rebecca Yarros</p>
-    <p>Georgia e um escritor precisam decidir como terminar o manuscrito que sua bisavó deixou incompleto.</p>
-    <a class="button buy" href="https://www.amazon.com.br/dp/6555656204" aria-label="Comprar Tudo que Deixamos Inacabado na Amazon">Comprar na Amazon</a>
-  </template>
-</li>
-<li class="book">
-  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="a-ultima-carta" data-cover="capas/a-ultima-carta.jpg"><span>A Última Carta</span></button>
-  <template id="a-ultima-carta"><h3>A Última Carta</h3><p class="author">Rebecca Yarros</p><p>Em sua última carta, Ryan pede que Beckett cuide de sua irmã Ella. Ao cumprir a promessa, Beckett precisa decidir o quanto pode revelar sobre o passado.</p><a class="button buy" href="https://www.amazon.com.br/dp/6555658479" aria-label="Comprar A Última Carta na Amazon">Comprar na Amazon</a></template>
 </li>
 <li class="book">
   <button class="book-spine" type="button" aria-haspopup="dialog" data-book="agora-e-para-sempre" data-cover="capas/agora-e-para-sempre.jpg"><span>Agora e Para Sempre, Lara Jean</span></button>
@@ -268,13 +192,183 @@
     <a class="button buy" href="https://www.amazon.com.br/dp/8501117684" aria-label="Comprar Todas as Suas (Im)Perfeições na Amazon">Comprar na Amazon</a>
   </template>
 </li>
-<li class="book group-start">
-  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="assim-que-acaba" data-cover="capas/assim-que-acaba.jpg"><span>É Assim que Acaba</span></button>
-  <template id="assim-que-acaba">
-    <h3>É Assim que Acaba</h3>
-    <p class="author">Colleen Hoover</p>
-    <p>Lily precisa confrontar padrões de violência quando seu relacionamento com Ryle começa a mudar.</p>
-    <a class="button buy" href="https://www.amazon.com.br/dp/8501112518" aria-label="Comprar É Assim que Acaba na Amazon">Comprar na Amazon</a>
+<li class="book">
+  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="a-ultima-carta" data-cover="capas/a-ultima-carta.jpg"><span>A Última Carta</span></button>
+  <template id="a-ultima-carta"><h3>A Última Carta</h3><p class="author">Rebecca Yarros</p><p>Em sua última carta, Ryan pede que Beckett cuide de sua irmã Ella. Ao cumprir a promessa, Beckett precisa decidir o quanto pode revelar sobre o passado.</p><a class="button buy" href="https://www.amazon.com.br/dp/6555658479" aria-label="Comprar A Última Carta na Amazon">Comprar na Amazon</a></template>
+</li>
+<li class="book">
+  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="depois-de-voce" data-cover="capas/depois-de-voce.jpg"><span>Depois de Você</span></button>
+  <template id="depois-de-voce">
+    <h3>Depois de Você</h3>
+    <p class="author">Jojo Moyes</p>
+    <p>Louisa Clark tenta reconstruir a vida quando um encontro inesperado a aproxima novamente da história de Will.</p>
+    <a class="button buy" href="https://www.amazon.com.br/dp/8580578647">Comprar na Amazon</a>
+  </template>
+</li>
+<li class="book">
+  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="tudo-inacabado" data-cover="capas/tudo-inacabado.jpg"><span>Tudo que Deixamos Inacabado</span></button>
+  <template id="tudo-inacabado">
+    <h3>Tudo que Deixamos Inacabado</h3>
+    <p class="author">Rebecca Yarros</p>
+    <p>Georgia e um escritor precisam decidir como terminar o manuscrito que sua bisavó deixou incompleto.</p>
+    <a class="button buy" href="https://www.amazon.com.br/dp/6555656204" aria-label="Comprar Tudo que Deixamos Inacabado na Amazon">Comprar na Amazon</a>
+  </template>
+</li>
+    </ul>
+    <ul class="books" aria-label="Verde e azul-claro">
+<li class="book">
+  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="evelyn-hugo" data-cover="capas/evelyn-hugo.jpg"><span>Os Sete Maridos de Evelyn Hugo</span></button>
+  <template id="evelyn-hugo">
+    <h3>Os Sete Maridos de Evelyn Hugo</h3>
+    <p class="author">Taylor Jenkins Reid</p>
+    <p>Uma estrela de Hollywood escolhe uma jornalista pouco conhecida para contar a verdade sobre sua vida.</p>
+    <a class="button buy" href="https://www.amazon.com.br/dp/8584391509" aria-label="Comprar Os Sete Maridos de Evelyn Hugo na Amazon">Comprar na Amazon</a>
+  </template>
+</li>
+<li class="book">
+  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="heartstopper" data-cover="capas/heartstopper.jpg"><span>Heartstopper: Dois Garotos, Um Encontro</span></button>
+  <template id="heartstopper">
+    <h3>Heartstopper: Dois Garotos, Um Encontro</h3>
+    <p class="author">Alice Oseman</p>
+    <p>A amizade entre Charlie e Nick cresce quando eles passam a se conhecer melhor na escola.</p>
+    <a class="button buy" href="https://www.amazon.com.br/dp/8555341612" aria-label="Comprar Heartstopper: Dois Garotos, Um Encontro na Amazon">Comprar na Amazon</a>
+  </template>
+</li>
+<li class="book">
+  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="ultima-carta-amor" data-cover="capas/ultima-carta-amor.jpg"><span>A Última Carta de Amor</span></button>
+  <template id="ultima-carta-amor">
+    <h3>A Última Carta de Amor</h3>
+    <p class="author">Jojo Moyes</p>
+    <p>Uma jornalista encontra cartas antigas e investiga a história de amor que elas guardam.</p>
+    <a class="button buy" href="https://www.amazon.com.br/dp/8580579570">Comprar na Amazon</a>
+  </template>
+</li>
+<li class="book">
+  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="radio-silencio" data-cover="capas/radio-silencio.jpg"><span>Rádio Silêncio</span></button>
+  <template id="radio-silencio">
+    <h3>Rádio Silêncio</h3>
+    <p class="author">Alice Oseman</p>
+    <p>Frances faz amizade com o criador de seu podcast favorito e passa a questionar o futuro que planejou para si.</p>
+    <a class="button buy" href="https://www.amazon.com.br/dp/655532158X" aria-label="Comprar Rádio Silêncio na Amazon">Comprar na Amazon</a>
+  </template>
+</li>
+<li class="book">
+  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="o-erro" data-cover="capas/o-erro.jpg"><span>O Erro</span></button>
+  <template id="o-erro">
+    <h3>O Erro</h3>
+    <p class="author">Elle Kennedy</p>
+    <p>Depois de O Acordo, a série Amores Improváveis acompanha o jogador John Logan e sua tentativa de conquistar uma segunda chance com Grace.</p>
+    <a class="button buy" href="https://www.amazon.com.br/dp/8584395725" aria-label="Comprar O Erro na Amazon">Comprar na Amazon</a>
+  </template>
+</li>
+<li class="book">
+  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="teto-para-dois" data-cover="capas/teto-para-dois.jpg"><span>Teto para Dois</span></button>
+  <template id="teto-para-dois">
+    <h3>Teto para Dois</h3>
+    <p class="author">Beth O’Leary</p>
+    <p>Tiffy e Leon dividem uma cama em horários diferentes e começam a se conhecer pelos bilhetes que deixam no apartamento.</p>
+    <a class="button buy" href="https://www.amazon.com.br/dp/8551005413" aria-label="Comprar Teto para Dois na Amazon">Comprar na Amazon</a>
+  </template>
+</li>
+<li class="book">
+  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="verao-que-mudou" data-cover="capas/verao-que-mudou.jpg"><span>O Verão que Mudou Minha Vida</span></button>
+  <template id="verao-que-mudou">
+    <h3>O Verão que Mudou Minha Vida</h3>
+    <p class="author">Jenny Han</p>
+    <p>Belly passa mais um verão em Cousins Beach com Conrad e Jeremiah, mas a dinâmica entre eles começa a mudar.</p>
+    <a class="button buy" href="https://www.amazon.com.br/dp/8551004441" aria-label="Comprar O Verão que Mudou Minha Vida na Amazon">Comprar na Amazon</a>
+  </template>
+</li>
+<li class="book">
+  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="quebrando-o-gelo" data-cover="capas/quebrando-o-gelo.jpg"><span>Quebrando o Gelo</span></button>
+  <template id="quebrando-o-gelo">
+    <h3>Quebrando o Gelo</h3>
+    <p class="author">Hannah Grace</p>
+    <p>Quando a pista de patinação precisa ser compartilhada, Anastasia e o capitão do time de hóquei passam a treinar no mesmo espaço.</p>
+    <a class="button buy" href="https://www.amazon.com.br/dp/6555323515" aria-label="Comprar Quebrando o Gelo na Amazon">Comprar na Amazon</a>
+  </template>
+</li>
+<li class="book">
+  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="nick-e-charlie" data-cover="capas/nick-e-charlie.jpg"><span>Nick e Charlie</span></button>
+  <template id="nick-e-charlie">
+    <h3>Nick e Charlie</h3>
+    <p class="author">Alice Oseman</p>
+    <p>Com Nick prestes a ir para a universidade, os dois encaram a possibilidade de um namoro à distância.</p>
+    <a class="button buy" href="https://www.amazon.com.br/dp/8555342376" aria-label="Comprar Nick e Charlie na Amazon">Comprar na Amazon</a>
+  </template>
+</li>
+<li class="book">
+  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="ps-ainda-amo-voce" data-cover="capas/ps-ainda-amo-voce.jpg"><span>P.S.: Ainda Amo Você</span></button>
+  <template id="ps-ainda-amo-voce">
+    <h3>P.S.: Ainda Amo Você</h3>
+    <p class="author">Jenny Han</p>
+    <p>Peter e Lara Jean deixam o namoro de mentira para trás quando uma antiga paixão reaparece.</p>
+    <a class="button buy" href="https://www.amazon.com.br/dp/8580578698" aria-label="Comprar P.S.: Ainda Amo Você na Amazon">Comprar na Amazon</a>
+  </template>
+</li>
+<li class="book">
+  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="equacao-perfeita" data-cover="capas/equacao-perfeita.jpg"><span>A Equação Perfeita do Amor</span></button>
+  <template id="equacao-perfeita">
+    <h3>A Equação Perfeita do Amor</h3>
+    <p class="author">Christina Lauren</p>
+    <p>Um teste de compatibilidade genética aproxima Jess de River, cientista e fundador do serviço que fez a análise.</p>
+    <a class="button buy" href="https://www.amazon.com.br/dp/6556091235">Comprar na Amazon</a>
+  </template>
+</li>
+    </ul>
+    <ul class="books" aria-label="Azul-escuro, roxo e preto">
+<li class="book">
+  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="culpa-estrelas" data-cover="capas/culpa-estrelas.jpg"><span>A Culpa É das Estrelas</span></button>
+  <template id="culpa-estrelas">
+    <h3>A Culpa É das Estrelas</h3>
+    <p class="author">John Green</p>
+    <p>Hazel conhece Augustus num grupo de apoio e os dois viajam em busca de respostas sobre o livro favorito dela.</p>
+    <a class="button buy" href="https://www.amazon.com.br/dp/8580572266" aria-label="Comprar A Culpa É das Estrelas na Amazon">Comprar na Amazon</a>
+  </template>
+</li>
+<li class="book">
+  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="no-fundo" data-cover="capas/no-fundo.jpg"><span>No Fundo É Amor</span></button>
+  <template id="no-fundo">
+    <h3>No Fundo É Amor</h3>
+    <p class="author">Ali Hazelwood</p>
+    <p>Scarlett e Lukas dividem o centro de treinamento da universidade e estabelecem os termos de um relacionamento casual.</p>
+    <a class="button buy" href="https://www.amazon.com.br/dp/6555657596">Comprar na Amazon</a>
+  </template>
+</li>
+<li class="book">
+  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="hipotese-do-amor" data-cover="capas/hipotese-do-amor.jpg"><span>A Hipótese do Amor</span></button>
+  <template id="hipotese-do-amor">
+    <h3>A Hipótese do Amor</h3>
+    <p class="author">Ali Hazelwood</p>
+    <p>Olive convence um professor a fingir ser seu namorado e acaba reavaliando o que sente por ele.</p>
+    <a class="button buy" href="https://www.amazon.com.br/dp/6555653302" aria-label="Comprar A Hipótese do Amor na Amazon">Comprar na Amazon</a>
+  </template>
+</li>
+<li class="book">
+  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="os-dois-morrem" data-cover="capas/os-dois-morrem.jpg"><span>Os Dois Morrem no Final</span></button>
+  <template id="os-dois-morrem">
+    <h3>Os Dois Morrem no Final</h3>
+    <p class="author">Adam Silvera</p>
+    <p>Mateo e Rufus se conhecem depois de receber um aviso de que aquele será o último dia de suas vidas.</p>
+    <a class="button buy" href="https://www.amazon.com.br/dp/655560302X">Comprar na Amazon</a>
+  </template>
+</li>
+<li class="book">
+  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="primeiro-a-morrer" data-cover="capas/primeiro-a-morrer.jpg"><span>O Primeiro a Morrer no Final</span></button>
+  <template id="primeiro-a-morrer">
+    <h3>O Primeiro a Morrer no Final</h3>
+    <p class="author">Adam Silvera</p>
+    <p>Orion e Valentino se encontram na noite em que a Central da Morte começa a anunciar quem tem apenas um dia de vida.</p>
+    <a class="button buy" href="https://www.amazon.com.br/dp/6555603518">Comprar na Amazon</a>
+  </template>
+</li>
+<li class="book">
+  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="nao-e-como-nos-filmes" data-cover="capas/nao-e-como-nos-filmes.jpg"><span>Não É Como nos Filmes</span></button>
+  <template id="nao-e-como-nos-filmes">
+    <h3>Não É Como nos Filmes</h3>
+    <p class="author">Lynn Painter</p>
+    <p>A continuação de Melhor do que nos Filmes acompanha o reencontro de Liz e Wes e a chance de recomeçarem.</p>
+    <a class="button buy" href="https://www.amazon.com.br/dp/8551014153" aria-label="Comprar Não É Como nos Filmes na Amazon">Comprar na Amazon</a>
   </template>
 </li>
 <li class="book">
@@ -287,12 +381,21 @@
   </template>
 </li>
 <li class="book">
-  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="nao-e-como-nos-filmes" data-cover="capas/nao-e-como-nos-filmes.jpg"><span>Não É Como nos Filmes</span></button>
-  <template id="nao-e-como-nos-filmes">
-    <h3>Não É Como nos Filmes</h3>
-    <p class="author">Lynn Painter</p>
-    <p>A continuação de Melhor do que nos Filmes acompanha o reencontro de Liz e Wes e a chance de recomeçarem.</p>
-    <a class="button buy" href="https://www.amazon.com.br/dp/8551014153" aria-label="Comprar Não É Como nos Filmes na Amazon">Comprar na Amazon</a>
+  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="ate-o-verao" data-cover="capas/ate-o-verao.jpg"><span>Até o Verão Terminar</span></button>
+  <template id="ate-o-verao">
+    <h3>Até o Verão Terminar</h3>
+    <p class="author">Colleen Hoover</p>
+    <p>Beyah vai morar com o pai durante o verão e conhece Samson, um vizinho que também guarda segredos.</p>
+    <a class="button buy" href="https://www.amazon.com.br/dp/6559810372">Comprar na Amazon</a>
+  </template>
+</li>
+<li class="book">
+  <button class="book-spine" type="button" aria-haspopup="dialog" data-book="assim-que-acaba" data-cover="capas/assim-que-acaba.jpg"><span>É Assim que Acaba</span></button>
+  <template id="assim-que-acaba">
+    <h3>É Assim que Acaba</h3>
+    <p class="author">Colleen Hoover</p>
+    <p>Lily precisa confrontar padrões de violência quando seu relacionamento com Ryle começa a mudar.</p>
+    <a class="button buy" href="https://www.amazon.com.br/dp/8501112518" aria-label="Comprar É Assim que Acaba na Amazon">Comprar na Amazon</a>
   </template>
 </li>
 <li class="book">
@@ -306,8 +409,31 @@
   <form method="dialog"><button class="close" aria-label="Fechar detalhes" autofocus>×</button></form>
   <div class="book-details">
     <img class="detail-cover" alt="">
-    <div class="detail-text"></div>
+    <div class="detail-text"><h2 id="livro-titulo"></h2><p class="author"></p><p class="synopsis"></p><a class="button buy"></a></div>
   </div>
+  <form class="review-form">
+    <fieldset>
+      <legend>Sua avaliação</legend>
+      <div class="rating">
+        <label><input type="radio" name="rating" value="1"><span aria-hidden="true">★</span><span class="sr-only">1 estrela</span></label>
+        <label><input type="radio" name="rating" value="2"><span aria-hidden="true">★</span><span class="sr-only">2 estrelas</span></label>
+        <label><input type="radio" name="rating" value="3"><span aria-hidden="true">★</span><span class="sr-only">3 estrelas</span></label>
+        <label><input type="radio" name="rating" value="4"><span aria-hidden="true">★</span><span class="sr-only">4 estrelas</span></label>
+        <label><input type="radio" name="rating" value="5"><span aria-hidden="true">★</span><span class="sr-only">5 estrelas</span></label>
+      </div>
+    </fieldset>
+    <label for="opinion">Sua opinião</label>
+    <textarea id="opinion" rows="3" maxlength="2000"></textarea>
+    <div class="review-actions"><button class="buy" type="submit">Salvar avaliação</button><button type="button" id="remove-book" hidden>Remover da minha estante</button></div>
+    <p class="review-status" role="status"></p>
+  </form>
+</dialog>
+<dialog id="pesquisa" aria-labelledby="search-title">
+  <form method="dialog"><button class="close" aria-label="Fechar pesquisa">×</button></form>
+  <h2 id="search-title">Pesquisar livros</h2>
+  <form class="search-form"><label for="book-query">Título ou autor</label><div><input type="search" id="book-query" required maxlength="160" autofocus><button class="buy" type="submit">Buscar</button></div></form>
+  <p class="search-status" role="status"></p>
+  <ul class="search-results"></ul>
 </dialog>
 </body>
 </html>

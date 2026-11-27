@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore as capas da estante Tokbook por cor.">
+<title>Criar minha estante — Tokbook</title>
+<link rel="stylesheet" href="estante.css">
+<script src="estante.js" defer></script>
+</head>
+<body class="personal-page">
+<header class="top">
+  <a class="brand" href="index.html"><span aria-hidden="true">✦</span> Tokbook</a>
+  <nav aria-label="Navegação principal"><a href="index.html">Início</a><a href="estante.html">Estante</a><a href="minha-estante.html" aria-current="page">Criar minha estante</a><button class="search-toggle" type="button" aria-label="Pesquisar livros" title="Pesquisar livros"></button></nav>
+</header>
+<main>
+  <div class="intro">
+    <div class="constellation" aria-hidden="true">✦ <span>☾</span> ✧</div>
+    <h1>Minha estante</h1>
+    <p>Monte uma estante com seus livros e organize do seu jeito.</p>
+    <div class="shelf-actions"><button id="rearrange" type="button" aria-pressed="false">Reorganizar</button><button class="search-toggle add-books" type="button">Adicionar livros</button></div>
+    <p class="order-status" role="status"></p>
+  </div>
+  <section class="bookcase personal-case" aria-label="Meus livros">
+    <div class="shelf-ornaments" aria-hidden="true"><span class="star-ornament">✦</span><span class="moon-ornament"></span><span class="cloud-ornament"></span></div>
+    <p class="empty-shelf">Sua estante está vazia. Pesquise um título para adicionar seu primeiro livro.</p>
+    <div class="personal-books"></div>
+  </section>
+</main>
+<dialog id="livro" aria-labelledby="livro-titulo">
+  <form method="dialog"><button class="close" aria-label="Fechar detalhes" autofocus>×</button></form>
+  <div class="book-details">
+    <img class="detail-cover" alt="">
+    <div class="detail-text"><h2 id="livro-titulo"></h2><p class="author"></p><p class="synopsis"></p><a class="button buy"></a></div>
+  </div>
+  <form class="review-form">
+    <fieldset>
+      <legend>Sua avaliação</legend>
+      <div class="rating">
+        <label><input type="radio" name="rating" value="1"><span aria-hidden="true">★</span><span class="sr-only">1 estrela</span></label>
+        <label><input type="radio" name="rating" value="2"><span aria-hidden="true">★</span><span class="sr-only">2 estrelas</span></label>
+        <label><input type="radio" name="rating" value="3"><span aria-hidden="true">★</span><span class="sr-only">3 estrelas</span></label>
+        <label><input type="radio" name="rating" value="4"><span aria-hidden="true">★</span><span class="sr-only">4 estrelas</span></label>
+        <label><input type="radio" name="rating" value="5"><span aria-hidden="true">★</span><span class="sr-only">5 estrelas</span></label>
+      </div>
+    </fieldset>
+    <label for="opinion">Sua opinião</label>
+    <textarea id="opinion" rows="3" maxlength="2000"></textarea>
+    <div class="review-actions"><button class="buy" type="submit">Salvar avaliação</button><button type="button" id="remove-book" hidden>Remover da minha estante</button></div>
+    <p class="review-status" role="status"></p>
+  </form>
+</dialog>
+<dialog id="pesquisa" aria-labelledby="search-title">
+  <form method="dialog"><button class="close" aria-label="Fechar pesquisa">×</button></form>
+  <h2 id="search-title">Pesquisar livros</h2>
+  <form class="search-form"><label for="book-query">Título ou autor</label><div><input type="search" id="book-query" required maxlength="160" autofocus><button class="buy" type="submit">Buscar</button></div></form>
+  <p class="search-status" role="status"></p>
+  <ul class="search-results"></ul>
+</dialog>
+</body>
+</html>
