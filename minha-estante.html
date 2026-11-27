@@ -7,10 +7,11 @@
 <title>Criar minha estante — Tokbook</title>
 <link rel="stylesheet" href="estante.css">
 <script src="estante.js" defer></script>
+<link rel="stylesheet" href="marca.css">
 </head>
 <body class="personal-page">
 <header class="top">
-  <a class="brand" href="index.html"><span aria-hidden="true">✦</span> Tokbook</a>
+  <a class="brand" href="index.html"><span class="moon-bookmark" aria-hidden="true">☾</span> Tokbook</a>
   <nav aria-label="Navegação principal"><a href="index.html">Início</a><a href="estante.html">Estante</a><a href="minha-estante.html" aria-current="page">Criar minha estante</a><button class="search-toggle" type="button" aria-label="Pesquisar livros" title="Pesquisar livros"></button></nav>
 </header>
 <main>
@@ -37,7 +38,7 @@
   <div class="book-model">
     <div class="paper-block" aria-hidden="true"></div>
     <section class="jacket-flap" id="jacket-flap" aria-label="Orelha do livro" inert>
-      <div class="flap-copy"><h3></h3><p class="author"></p><p class="synopsis"></p><a class="buy"></a></div>
+      <div class="flap-copy"><h3></h3><p class="author"></p><p class="synopsis"></p></div>
     </section>
     <button type="button" class="front-cover" aria-expanded="false" aria-controls="jacket-flap" aria-label="Abrir orelha e ler a sinopse">
       <img class="detail-cover" alt="">
@@ -58,7 +59,7 @@
     </fieldset>
     <label for="opinion">Sua opinião</label>
     <textarea id="opinion" rows="3" maxlength="2000"></textarea>
-    <div class="review-actions"><button class="buy" type="submit">Salvar avaliação</button><button type="button" id="remove-book" hidden>Remover da minha estante</button></div>
+    <div class="review-actions"><button class="buy" type="submit">Salvar avaliação</button><a class="buy amazon-link"></a><button type="button" id="add-current-book" hidden>Adicionar à minha estante</button><button type="button" id="remove-book" hidden>Remover da minha estante</button></div>
     <p class="review-status" role="status"></p>
   </form>
 </dialog>

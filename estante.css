@@ -320,7 +320,6 @@ h1 { font-size: clamp(1.65rem, min(5vw, 6svh), 3.65rem); }
 .shelf-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem; margin-top: .35rem; }
 .shelf-actions button:disabled, .search-results button:disabled { opacity: .65; cursor: default; }
 .intro .order-status:not(:empty) { margin-top: .25rem; font-size: .85rem; }
-.catalog-page .bookcase { grid-template-rows: clamp(.9rem, 4svh, 2.1rem) repeat(4, minmax(0, 1fr)); }
 .catalog-page .intro { padding-block: clamp(.24rem, 1.2svh, .65rem); }
 .catalog-page .constellation { display: none; }
 .books .book-spine.pulling { visibility: hidden; }
@@ -516,3 +515,45 @@ button.buy { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
   background: linear-gradient(90deg, #c6b99c, #f6f0df 15% 88%, #c7b99c);
   border: 2px solid var(--jacket-color);
 }
+
+.catalog-page .bookcase { grid-template-rows: clamp(.9rem, 4svh, 2.1rem) repeat(6, minmax(0, 1fr)); }
+.catalog-page .books .book-spine { padding-block: clamp(.12rem, .8svh, .45rem); }
+.catalog-page .book-spine::before, .catalog-page .book-spine::after { display: none; }
+#add-current-book {
+  color: #1d3e69;
+  background: #e5effa;
+  border: 1px solid #a1bbd9;
+  border-radius: 999px;
+  padding: .6rem .9rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.book-spine[data-book="minha-vida-perfeita"] { --binding: #a23d59; }
+.book-spine[data-book="not-in-love"] { --binding: #473b77; }
+.book-spine[data-book="collide"] { --binding: #595179; }
+.book-spine[data-book="play-with-me"] { --binding: #a03d66; }
+.book-spine[data-book="milhao-de-finais"] { --binding: #4d796e; }
+.book-spine[data-book="conectadas"] { --binding: #7e4677; }
+.book-spine[data-book="amor-gelato"] { --binding: #b3d6c7; --lettering: #232b38; }
+.book-spine[data-book="lugares-incriveis"] { --binding: #a3cfdf; --lettering: #232b38; }
+.book-spine[data-book="alasca"] { --binding: #262d40; }
+.book-spine[data-book="tudo-e-todas"] { --binding: #d4d9eb; --lettering: #232b38; }
+.book-spine[data-book="novembro-9"] { --binding: #a04a68; }
+.book-spine[data-book="lado-feio-amor"] { --binding: #376187; }
+.book-spine[data-book="segunda-chance"] { --binding: #a75c46; }
+.book-spine[data-book="mil-partes"] { --binding: #775783; }
+.book-spine[data-book="verity"] { --binding: #393746; }
+.book-spine[data-book="biblioteca-meia-noite"] { --binding: #3e4c7b; }
+.book-spine[data-book="quarta-asa"] { --binding: #a77332; }
+.book-spine[data-book="corte-espinhos"] { --binding: #a64057; }
+.book-spine[data-book="trono-de-vidro"] { --binding: #52658f; }
+.book-spine[data-book="principe-cruel"] { --binding: #c9c2a9; --lettering: #232b38; }
+.book-spine[data-book="rei-perverso"] { --binding: #416775; }
+.book-spine[data-book="rainha-do-nada"] { --binding: #c2d4e6; --lettering: #232b38; }
+.book-spine[data-book="coracao-partido"] { --binding: #99577e; }
+.book-spine[data-book="estilhaca-me"] { --binding: #8999b6; --lettering: #232b38; }
+.book-spine[data-book="liberta-me"] { --binding: #6293a0; }
+.book-spine[data-book="selecao"] { --binding: #42738e; }
+.book-spine[data-book="elite"] { --binding: #a14a54; }
+.book-spine[data-book="escolha"] { --binding: #c9d6de; --lettering: #232b38; }

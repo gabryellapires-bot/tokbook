@@ -1,0 +1,13 @@
+.brand .moon-bookmark {
+  display: inline-grid;
+  place-items: center;
+  width: .84em;
+  height: 1.15em;
+  margin-right: .27em;
+  padding-bottom: .15em;
+  vertical-align: -.07em;
+  color: #17345d;
+  background: linear-gradient(130deg, #d7ecff, #85b7eb);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 81%, 0 100%);
+  font: .85em/1 Georgia, serif;
+}

@@ -5,6 +5,8 @@ const search = document.querySelector('#pesquisa');
 const review = detail.querySelector('.review-form');
 const orderStatus = document.querySelector('.order-status');
 const staticBooks = [...bookcase.querySelectorAll('[data-book]')];
+const catalogRows = [...bookcase.querySelectorAll('.books')];
+const rowSizes = catalogRows.map(row => row.querySelectorAll('[data-book]').length);
 const originalOrder = staticBooks.map(button => button.dataset.book);
 const buttons = new Map(staticBooks.map(button => [button.dataset.book, button]));
 const catalog = new Map();
@@ -81,9 +83,11 @@ function drawOrder() {
     }
     document.querySelector('.empty-shelf').hidden = personalBooks.length > 0;
   } else {
-    const rows = [...bookcase.querySelectorAll('.books')];
-    rows.forEach((row, index) => {
-      row.append(...order.slice(index * 11, (index + 1) * 11).map(id => buttons.get(id).closest('li')));
+    let start = 0;
+    catalogRows.forEach((row, index) => {
+      const end = start + rowSizes[index];
+      row.append(...order.slice(start, end).map(id => buttons.get(id).closest('li')));
+      start = end;
     });
   }
 }
@@ -173,8 +177,13 @@ bookcase.addEventListener('keydown', event => {
   if (!button || !event.altKey || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
   event.preventDefault();
   const siblings = [...bookcase.querySelectorAll('[data-book]')];
-  const offset = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -11, ArrowDown: 11 }[event.key];
-  const target = siblings[siblings.indexOf(button) + offset];
+  const row = button.closest('.books');
+  const column = [...row.querySelectorAll('[data-book]')].indexOf(button);
+  const nearbyRow = event.key === 'ArrowUp' ? row.previousElementSibling : row.nextElementSibling;
+  const nearbyBooks = nearbyRow?.querySelectorAll('[data-book]');
+  const target = event.key === 'ArrowLeft' || event.key === 'ArrowRight'
+    ? siblings[siblings.indexOf(button) + (event.key === 'ArrowLeft' ? -1 : 1)]
+    : nearbyBooks?.[Math.min(column, nearbyBooks.length - 1)];
   if (target) swap(button.dataset.book, target.dataset.book);
 });
 
@@ -271,13 +280,14 @@ async function openBook(book, fromSpine) {
   const binding = fromSpine ? getComputedStyle(fromSpine).getPropertyValue('--binding').trim() : '';
   model.style.setProperty('--jacket-color', binding || '#365b84');
   setFlap(false);
-  const link = flap.querySelector('.buy');
+  const link = detail.querySelector('.amazon-link');
   link.href = book.url;
   link.textContent = book.linkLabel ?? 'Buscar na Amazon';
   const current = ratings[book.id] ?? {};
   for (const star of review.querySelectorAll('input[name="rating"]')) star.checked = Number(star.value) === current.stars;
   review.querySelector('textarea').value = current.opinion ?? '';
   review.querySelector('.review-status').textContent = '';
+  document.querySelector('#add-current-book').hidden = personalPage || !catalog.has(book.id);
   document.querySelector('#remove-book').hidden = !personalPage || !personalBooks.some(item => item.id === book.id);
   detail.showModal();
 }
@@ -290,6 +300,14 @@ review.addEventListener('submit', event => {
   else delete ratings[activeBook.id];
   review.querySelector('.review-status').textContent = save('reviews', ratings)
     ? 'Avaliação salva neste navegador.' : 'O navegador não conseguiu salvar sua avaliação.';
+});
+
+document.querySelector('#add-current-book').addEventListener('click', () => {
+  if (savePersonalBook(activeBook)) {
+    location.assign('minha-estante.html');
+  } else {
+    review.querySelector('.review-status').textContent = 'O navegador não conseguiu salvar o livro.';
+  }
 });
 
 document.querySelector('#remove-book').addEventListener('click', () => {
@@ -344,9 +362,13 @@ const searchResults = search.querySelector('.search-results');
 const searchStatus = search.querySelector('.search-status');
 let searchRequest;
 
-function addToPersonal(book, button) {
+function savePersonalBook(book) {
   if (!personalBooks.some(item => item.id === book.id)) personalBooks = [...personalBooks, book];
-  const saved = save('personal', personalBooks);
+  return save('personal', personalBooks);
+}
+
+function addToPersonal(book, button) {
+  const saved = savePersonalBook(book);
   if (personalPage) drawOrder();
   if (saved || personalPage) {
     button.textContent = 'Adicionado';
