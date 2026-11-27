@@ -260,25 +260,28 @@ function externalBook(id, title, author, description, cover) {
 
 async function externalSearch(query, signal) {
   const terms = encodeURIComponent(query);
-  try {
-    const response = await fetch('https://www.googleapis.com/books/v1/volumes?q=' + terms + '&maxResults=20&printType=books', { signal });
-    if (!response.ok) throw new Error('Google Books indisponível');
-    const data = await response.json();
-    const items = (data.items ?? []).map(({ id, volumeInfo: info }) => externalBook(
-      'google:' + id, info.title, (info.authors ?? []).join(', '), info.description?.slice(0, 1600),
-      info.imageLinks?.thumbnail?.replace(/^http:/, 'https:')
-    ));
-    if (items.length) return items;
-  } catch (error) {
-    if (signal.aborted) throw error;
-  }
-  const response = await fetch('https://openlibrary.org/search.json?q=' + terms + '&limit=20&fields=key,title,author_name,cover_i', { signal });
-  if (!response.ok) throw new Error('Open Library indisponível');
-  const data = await response.json();
-  return data.docs.map(item => externalBook(
-    'openlibrary:' + item.key, item.title, (item.author_name ?? []).join(', '), '',
-    item.cover_i ? 'https://covers.openlibrary.org/b/id/' + item.cover_i + '-M.jpg' : ''
-  ));
+  const sources = [
+    fetch('https://openlibrary.org/search.json?q=' + terms + '&limit=20&fields=key,title,author_name,cover_i', { signal })
+      .then(async response => {
+        if (!response.ok) throw new Error('Open Library indisponível');
+        const data = await response.json();
+        return data.docs.map(item => externalBook(
+          'openlibrary:' + item.key, item.title, (item.author_name ?? []).join(', '), '',
+          item.cover_i ? 'https://covers.openlibrary.org/b/id/' + item.cover_i + '-M.jpg' : ''
+        ));
+      }),
+    fetch('https://itunes.apple.com/search?term=' + terms + '&entity=ebook&country=BR&limit=18', { signal })
+      .then(async response => {
+        if (!response.ok) throw new Error('Apple Books indisponível');
+        const data = await response.json();
+        return data.results.filter(item => item.trackId && item.trackName).map(item => externalBook(
+          'apple:' + item.trackId, item.trackName, item.artistName ?? '', '', item.artworkUrl100
+        ));
+      })
+  ];
+  const results = await Promise.allSettled(sources);
+  if (results.every(result => result.status === 'rejected')) throw new Error('Catálogos indisponíveis');
+  return results.flatMap(result => result.status === 'fulfilled' ? result.value : []);
 }
 
 const searchResults = search.querySelector('.search-results');
@@ -350,7 +353,7 @@ search.querySelector('.search-form').addEventListener('submit', async event => {
   renderResults(local);
   try {
     const remote = await externalSearch(query, request.signal);
-    if (request.signal.aborted || searchRequest !== request) return;
+    if (!search.open || searchRequest !== request || (request.signal.aborted && request.signal.reason !== 'timeout')) return;
     const unique = new Map();
     for (const book of [...local, ...remote]) {
       const key = normalize(book.title) + '|' + normalize(book.author);
