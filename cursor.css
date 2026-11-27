@@ -23,3 +23,31 @@
 @media (prefers-reduced-motion: reduce) {
   .cursor-star { display: none; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  main { animation: starlit-arrival 460ms cubic-bezier(.18,.65,.25,1) backwards; }
+  dialog[open] { animation: starlit-dialog 260ms cubic-bezier(.18,.65,.25,1) backwards; }
+  ::view-transition-group(root) { animation-duration: 420ms; }
+
+  .cursor-star.action-star {
+    color: var(--action-color);
+    font-size: var(--action-size);
+    animation: action-sparkle 570ms cubic-bezier(.18,.5,.32,1) both;
+  }
+}
+
+@keyframes starlit-arrival {
+  from { opacity: .55; translate: 0 7px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes starlit-dialog {
+  from { opacity: 0; scale: .965; }
+  to { opacity: 1; scale: 1; }
+}
+@keyframes action-sparkle {
+  from { opacity: .96; transform: translate(-50%, -50%) scale(.55); }
+  24% { opacity: 1; }
+  to { opacity: 0; transform: translate(calc(-50% + var(--action-x)), calc(-50% + var(--action-y))) rotate(60deg) scale(.35); }
+}

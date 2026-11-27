@@ -12,19 +12,43 @@
 
     lastStar = event.timeStamp;
     driftRight = !driftRight;
+    const layer = event.target.closest?.('dialog[open]') ?? document.body;
+    sparkle(layer, event.clientX, event.clientY, { '--star-drift': driftRight ? '7px' : '-10px' });
+  }, { passive: true });
+
+  function sparkle(layer, x, y, properties, burst = false) {
     const star = document.createElement('span');
-    star.className = 'cursor-star';
+    star.className = burst ? 'cursor-star action-star' : 'cursor-star';
     star.textContent = '✦';
     star.setAttribute('aria-hidden', 'true');
-    star.style.left = event.clientX + 'px';
-    star.style.top = event.clientY + 'px';
-    star.style.setProperty('--star-drift', driftRight ? '7px' : '-10px');
-
-    const layer = event.target.closest?.('dialog[open]') ?? document.body;
+    star.style.left = x + 'px';
+    star.style.top = y + 'px';
+    for (const [name, value] of Object.entries(properties)) star.style.setProperty(name, value);
     layer.append(star);
     star.addEventListener('animationend', () => star.remove(), { once: true });
-    setTimeout(() => star.remove(), 460);
-  }, { passive: true });
+    setTimeout(() => star.remove(), burst ? 620 : 460);
+  }
+
+  document.addEventListener('click', event => {
+    const control = event.target.closest?.('a[href], button, .rating label');
+    if (reducedMotion.matches || !control || control.disabled || control.matches('.book-spine')) return;
+
+    const rect = control.getBoundingClientRect();
+    const x = event.detail ? event.clientX : rect.left + rect.width / 2;
+    const y = event.detail ? event.clientY : rect.top + rect.height / 2;
+    const layer = control.closest('dialog[open]') ?? document.body;
+    const colors = ['#fff0bd', '#b8d9ff', '#e4d5ff'];
+    for (let index = 0; index < 7; index++) {
+      const angle = index * (2 * Math.PI / 7) - Math.PI / 2;
+      const distance = 18 + (index % 3) * 6;
+      sparkle(layer, x, y, {
+        '--action-x': Math.round(Math.cos(angle) * distance) + 'px',
+        '--action-y': Math.round(Math.sin(angle) * distance) + 'px',
+        '--action-color': colors[index % colors.length],
+        '--action-size': index % 2 ? '.69rem' : '.95rem'
+      }, true);
+    }
+  });
 
   document.addEventListener('pointerdown', event => {
     if (event.pointerType !== 'mouse') delete root.dataset.moonCursor;

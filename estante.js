@@ -63,6 +63,7 @@ function newSpine(book) {
   button.type = 'button';
   button.className = 'book-spine';
   button.dataset.book = book.id;
+  button.title = book.title;
   button.setAttribute('aria-haspopup', 'dialog');
   const title = document.createElement('span');
   title.textContent = book.title;

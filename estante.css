@@ -220,19 +220,22 @@ h1 { font-size: clamp(1.65rem, min(5vw, 6svh), 3.65rem); }
 .book:nth-child(3n + 2) { --shelf-height: 100%; }
 .book:nth-child(3n) { --shelf-height: 91%; }
 .books .book-spine {
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   width: 100%;
   height: var(--shelf-height);
   min-width: 0;
   min-height: 0;
   padding: clamp(.25rem, 1.5svh, .95rem) 0;
-  font-size: clamp(.7rem, min(2.7vw, 2.3svh), 1rem);
+  font-size: clamp(.69rem, 1.1vw, 1rem);
+  line-height: 1.08;
 }
 .book-spine span {
   display: block;
-  max-height: 100%;
+  inline-size: calc(100% - .2rem);
+  max-block-size: 100%;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 .book-spine::before { top: .28rem; }
 .book-spine::after { bottom: .28rem; }
@@ -371,10 +374,6 @@ button.buy { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 .personal-books .book { --binding: #315e96; }
 .personal-books .book:nth-child(3n + 1) { --binding: #864969; }
 .personal-books .book:nth-child(3n + 2) { --binding: #34766e; }
-@media (max-height: 430px) {
-  .catalog-page { height: auto; }
-  .catalog-page .books { min-height: 4.5rem; }
-}
 .book-spine[data-book="de-ferias"] { --binding: #a54365; }
 .book-spine[data-book="lugar-feliz"] { --binding: #9b3d6a; }
 .book-spine[data-book="leitura-de-verao"] { --binding: #ae5235; }
@@ -516,7 +515,8 @@ button.buy { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
   border: 2px solid var(--jacket-color);
 }
 
-.catalog-page .bookcase { grid-template-rows: clamp(.9rem, 4svh, 2.1rem) repeat(6, minmax(0, 1fr)); }
+.catalog-page { height: auto; }
+.catalog-page .bookcase { grid-template-rows: clamp(.9rem, 4svh, 2.1rem) repeat(6, minmax(9.4rem, 1fr)); }
 .catalog-page .books .book-spine { padding-block: clamp(.12rem, .8svh, .45rem); }
 .catalog-page .book-spine::before, .catalog-page .book-spine::after { display: none; }
 #add-current-book {
