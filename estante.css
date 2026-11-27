@@ -284,7 +284,7 @@ h1 { font-size: clamp(1.65rem, min(5vw, 6svh), 3.65rem); }
 [hidden] { display: none !important; }
 .top { flex-wrap: wrap; }
 .top nav { flex-wrap: wrap; gap: .35rem clamp(.55rem, 2vw, 1.2rem); }
-.search-toggle, .shelf-actions button, .search-results button, #remove-book {
+.search-toggle, .shelf-actions button, .search-results button {
   color: var(--ink);
   background: var(--pale-blue);
   border: 1px solid #a9c3e1;
@@ -367,13 +367,13 @@ button.buy { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 .search-results li div { display: grid; }
 .search-results .result-title { padding: 0; border: 0; background: none; text-align: left; font-size: 1rem; font-weight: 700; text-decoration: underline; }
 .search-results li span { font-size: .88rem; color: #3d536e; }
-.personal-page { height: auto; }
-.personal-case { grid-template-rows: 2rem auto 1fr; }
+.favorites-page { height: auto; }
+.favorites-case { grid-template-rows: 2rem auto 1fr; }
 .empty-shelf { text-align: center; margin: 0; padding: 2rem 1rem; }
-.personal-books .books { height: clamp(8.5rem, 24svh, 14rem); }
-.personal-books .book { --binding: #315e96; }
-.personal-books .book:nth-child(3n + 1) { --binding: #864969; }
-.personal-books .book:nth-child(3n + 2) { --binding: #34766e; }
+.favorite-books .books { height: clamp(8.5rem, 24svh, 14rem); }
+.favorite-books .book { --binding: #315e96; }
+.favorite-books .book:nth-child(3n + 1) { --binding: #864969; }
+.favorite-books .book:nth-child(3n + 2) { --binding: #34766e; }
 .book-spine[data-book="de-ferias"] { --binding: #a54365; }
 .book-spine[data-book="lugar-feliz"] { --binding: #9b3d6a; }
 .book-spine[data-book="leitura-de-verao"] { --binding: #ae5235; }
@@ -516,10 +516,10 @@ button.buy { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 }
 
 .catalog-page { height: auto; }
-.catalog-page .bookcase { grid-template-rows: clamp(.9rem, 4svh, 2.1rem) repeat(7, minmax(9.4rem, 1fr)); }
+.catalog-page .bookcase { grid-template-rows: clamp(.9rem, 4svh, 2.1rem) repeat(8, minmax(9.4rem, 1fr)); }
 .catalog-page .books .book-spine { padding-block: clamp(.12rem, .8svh, .45rem); }
 .catalog-page .book-spine::before, .catalog-page .book-spine::after { display: none; }
-#add-current-book {
+#favorite-book {
   color: #1d3e69;
   background: #e5effa;
   border: 1px solid #a1bbd9;
@@ -569,3 +569,20 @@ button.buy { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
 .book-spine[data-book="melhor-de-mim"] { --binding: #887258; }
 .book-spine[data-book="assistente-vilao"] { --binding: #83394b; }
 .book-spine[data-book="divinos-rivais"] { --binding: #55536d; }
+
+#favorite-book[aria-pressed="true"], .result-favorite[aria-pressed="true"] { color: #66385c; background: #f6e5f3; border-color: #caa2c2; }
+.book-spine[data-book="patinando-no-amor"] { --binding: #507a95; }
+.book-spine[data-book="clube-livro-homens"] { --binding: #5f7f84; }
+.book-spine[data-book="perdida"] { --binding: #805365; }
+.book-spine[data-book="amor-nao-obvio"] { --binding: #c87989; }
+.book-spine[data-book="coisas-obvias-amor"] { --binding: #7e4d68; }
+.book-spine[data-book="fazendo-meu-filme"] { --binding: #be7b6c; }
+.book-spine[data-book="minha-vida-fora-de-serie"] { --binding: #5d788a; }
+.book-spine[data-book="amores-verdadeiros"] { --binding: #577d86; }
+.book-spine[data-book="pessoas-normais"] { --binding: #738b5b; }
+.book-spine[data-book="um-caso-perdido"] { --binding: #425b76; }
+.book-spine[data-book="se-nao-fosse-voce"] { --binding: #635c8c; }
+.book-spine[data-book="uma-carta-de-amor"] { --binding: #897659; }
+.book-spine[data-book="rainha-das-sombras"] { --binding: #373f51; }
+.book-spine[data-book="rainha-vermelha"] { --binding: #a0aebe; }
+.book-spine[data-book="espada-de-vidro"] { --binding: #687f94; }

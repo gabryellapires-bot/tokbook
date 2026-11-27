@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore as capas da estante Tokbook por cor.">
+<title>Favoritos — Tokbook</title>
+<link rel="stylesheet" href="estante.css">
+<script src="estante.js" defer></script>
+<link rel="stylesheet" href="marca.css">
+<link rel="stylesheet" href="cursor.css">
+<script src="cursor.js" defer></script>
+</head>
+<body class="favorites-page">
+<header class="top">
+  <a class="brand" href="index.html"><span class="moon-bookmark" aria-hidden="true">☾</span> Tokbook</a>
+  <nav aria-label="Navegação principal"><a href="index.html">Início</a><a href="estante.html">Estante</a><a href="favoritos.html" aria-current="page">Favoritos</a><button class="search-toggle" type="button" aria-label="Pesquisar livros" title="Pesquisar livros"></button></nav>
+</header>
+<main>
+  <div class="intro">
+    <div class="constellation" aria-hidden="true">✦ <span>☾</span> ✧</div>
+    <h1>Favoritos</h1>
+    <p>Seus livros favoritos, salvos neste navegador.</p>
+    <div class="shelf-actions"><button class="search-toggle add-books" type="button">Buscar livros</button></div>
+    <p class="order-status sr-only" role="status"></p>
+  </div>
+  <section class="bookcase favorites-case" aria-label="Livros favoritos">
+    <div class="shelf-ornaments" aria-hidden="true">
+      <div class="corner-display"><span class="butterfly"></span><span class="display-books"></span></div>
+      <div class="sky-ornaments"><span class="star-ornament">✦</span><span class="moon-ornament"></span><span class="cloud-ornament"></span></div>
+      <div class="corner-display right-display"><span class="vase"></span></div>
+    </div>
+    <p class="empty-shelf">Você ainda não tem favoritos. Abra um livro na estante ou use a busca para favoritar.</p>
+    <div class="favorite-books"></div>
+  </section>
+</main>
+<dialog id="livro" aria-labelledby="livro-titulo">
+  <form method="dialog"><button class="close" aria-label="Fechar detalhes" autofocus>×</button></form>
+  <h2 id="livro-titulo" class="sr-only"></h2>
+  <div class="book-model">
+    <div class="paper-block" aria-hidden="true"></div>
+    <section class="jacket-flap" id="jacket-flap" aria-label="Orelha do livro" inert>
+      <div class="flap-copy"><h3></h3><p class="author"></p><p class="synopsis"></p></div>
+    </section>
+    <button type="button" class="front-cover" aria-expanded="false" aria-controls="jacket-flap" aria-label="Abrir orelha e ler a sinopse">
+      <img class="detail-cover" alt="">
+      <span class="cover-title" hidden></span>
+      <span class="inside-cover" aria-hidden="true"></span>
+    </button>
+  </div>
+  <form class="review-form">
+    <fieldset>
+      <legend>Sua avaliação</legend>
+      <div class="rating">
+        <label><input type="radio" name="rating" value="1"><span aria-hidden="true">★</span><span class="sr-only">1 estrela</span></label>
+        <label><input type="radio" name="rating" value="2"><span aria-hidden="true">★</span><span class="sr-only">2 estrelas</span></label>
+        <label><input type="radio" name="rating" value="3"><span aria-hidden="true">★</span><span class="sr-only">3 estrelas</span></label>
+        <label><input type="radio" name="rating" value="4"><span aria-hidden="true">★</span><span class="sr-only">4 estrelas</span></label>
+        <label><input type="radio" name="rating" value="5"><span aria-hidden="true">★</span><span class="sr-only">5 estrelas</span></label>
+      </div>
+    </fieldset>
+    <label for="opinion">Sua opinião</label>
+    <textarea id="opinion" rows="3" maxlength="2000" aria-describedby="review-privacy"></textarea>
+    <p id="review-privacy" class="review-privacy">Sua avaliação e opinião são salvas só neste navegador.</p>
+    <div class="review-actions"><button class="buy" type="submit">Salvar avaliação</button><a class="buy amazon-link"></a><button type="button" id="favorite-book" aria-pressed="false"><span aria-hidden="true">♡</span> <span class="favorite-label">Favoritar</span></button></div>
+    <p class="review-status" role="status"></p>
+  </form>
+</dialog>
+<dialog id="pesquisa" aria-labelledby="search-title">
+  <form method="dialog"><button class="close" aria-label="Fechar pesquisa">×</button></form>
+  <h2 id="search-title">Pesquisar livros</h2>
+  <form class="search-form"><label for="book-query">Título ou autor</label><div><input type="search" id="book-query" required maxlength="160" autofocus><button class="buy" type="submit">Buscar</button></div></form>
+  <p class="search-status" role="status"></p>
+  <ul class="search-results"></ul>
+</dialog>
+</body>
+</html>

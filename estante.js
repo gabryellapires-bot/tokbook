@@ -1,4 +1,4 @@
-const personalPage = document.body.classList.contains('personal-page');
+const favoritesPage = document.body.classList.contains('favorites-page');
 const bookcase = document.querySelector('.bookcase');
 const detail = document.querySelector('#livro');
 const search = document.querySelector('#pesquisa');
@@ -26,7 +26,7 @@ function readCatalog(source) {
 readCatalog(document);
 let catalogRequest;
 function loadCatalog() {
-  if (!personalPage || catalog.size) return;
+  if (!favoritesPage || catalog.size) return;
   catalogRequest ??= fetch('estante.html', { signal: AbortSignal.timeout(4000) })
     .then(response => { if (response.ok) return response.text(); })
     .then(html => { if (html) readCatalog(new DOMParser().parseFromString(html, 'text/html')); })
@@ -47,7 +47,7 @@ function save(key, value) {
   } catch { return false; }
 }
 
-let personalBooks = stored('personal', []);
+let favoriteBooks = stored('favorites', stored('personal', []));
 let ratings = stored('reviews', {});
 const savedOrder = stored('order', []).filter(id => catalog.has(id));
 let order = [...new Set([...savedOrder, ...originalOrder])];
@@ -73,16 +73,16 @@ function newSpine(book) {
 }
 
 function drawOrder() {
-  if (personalPage) {
-    const container = document.querySelector('.personal-books');
+  if (favoritesPage) {
+    const container = document.querySelector('.favorite-books');
     container.replaceChildren();
-    for (let start = 0; start < personalBooks.length; start += 11) {
+    for (let start = 0; start < favoriteBooks.length; start += 11) {
       const row = document.createElement('ul');
       row.className = 'books';
-      for (const book of personalBooks.slice(start, start + 11)) row.append(newSpine(book));
+      for (const book of favoriteBooks.slice(start, start + 11)) row.append(newSpine(book));
       container.append(row);
     }
-    document.querySelector('.empty-shelf').hidden = personalBooks.length > 0;
+    document.querySelector('.empty-shelf').hidden = favoriteBooks.length > 0;
   } else {
     let start = 0;
     catalogRows.forEach((row, index) => {
@@ -94,13 +94,13 @@ function drawOrder() {
 }
 
 function swap(first, second) {
-  const list = personalPage ? personalBooks : order;
-  const key = item => personalPage ? item.id : item;
+  const list = favoritesPage ? favoriteBooks : order;
+  const key = item => favoritesPage ? item.id : item;
   const a = list.findIndex(item => key(item) === first);
   const b = list.findIndex(item => key(item) === second);
   if (a < 0 || b < 0 || a === b) return;
   [list[a], list[b]] = [list[b], list[a]];
-  const saved = save(personalPage ? 'personal' : 'order', list);
+  const saved = save(favoritesPage ? 'favorites' : 'order', list);
   drawOrder();
   orderStatus.textContent = saved ? 'Livros trocados nesta estante.' : 'Ordem alterada nesta sessão. O navegador não conseguiu salvar.';
   [...bookcase.querySelectorAll('[data-book]')].find(button => button.dataset.book === first)?.focus();
@@ -110,7 +110,7 @@ bookcase.addEventListener('click', event => {
   const button = event.target.closest('[data-book]');
   if (!button || (ignoreClick && event.detail !== 0)) return;
   const id = button.dataset.book;
-  const book = catalog.get(id) ?? personalBooks.find(item => item.id === id);
+  const book = catalog.get(id) ?? favoriteBooks.find(item => item.id === id);
   if (book) openBook(book, button);
 });
 
@@ -289,8 +289,7 @@ async function openBook(book, fromSpine) {
   for (const star of review.querySelectorAll('input[name="rating"]')) star.checked = Number(star.value) === current.stars;
   review.querySelector('textarea').value = current.opinion ?? '';
   review.querySelector('.review-status').textContent = '';
-  document.querySelector('#add-current-book').hidden = personalPage || !catalog.has(book.id);
-  document.querySelector('#remove-book').hidden = !personalPage || !personalBooks.some(item => item.id === book.id);
+  updateFavoriteButton(favoriteButton, book);
   detail.showModal();
 }
 
@@ -315,21 +314,18 @@ review.addEventListener('change', event => {
 });
 review.querySelector('textarea').addEventListener('input', saveReview);
 
-document.querySelector('#add-current-book').addEventListener('click', () => {
-  if (savePersonalBook(activeBook)) {
-    location.assign('minha-estante.html');
-  } else {
-    review.querySelector('.review-status').textContent = 'O navegador não conseguiu salvar o livro.';
-  }
-});
+const favoriteButton = document.querySelector('#favorite-book');
 
-document.querySelector('#remove-book').addEventListener('click', () => {
-  personalBooks = personalBooks.filter(book => book.id !== activeBook.id);
-  const saved = save('personal', personalBooks);
-  detail.close();
-  drawOrder();
-  orderStatus.textContent = saved ? 'Livro removido da sua estante.' : 'Livro removido nesta sessão.';
-  document.querySelector('.add-books')?.focus();
+favoriteButton.addEventListener('click', () => {
+  const wasFavorite = isFavorite(activeBook);
+  const message = toggleFavorite(activeBook);
+  updateFavoriteButton(favoriteButton, activeBook);
+  review.querySelector('.review-status').textContent = message;
+  if (favoritesPage && wasFavorite && !isFavorite(activeBook)) {
+    detail.close();
+    orderStatus.textContent = message;
+    document.querySelector('.add-books')?.focus();
+  }
 });
 
 function normalize(text) {
@@ -375,20 +371,30 @@ const searchResults = search.querySelector('.search-results');
 const searchStatus = search.querySelector('.search-status');
 let searchRequest;
 
-function savePersonalBook(book) {
-  if (!personalBooks.some(item => item.id === book.id)) personalBooks = [...personalBooks, book];
-  return save('personal', personalBooks);
+function isFavorite(book) {
+  return favoriteBooks.some(item => item.id === book.id);
 }
 
-function addToPersonal(book, button) {
-  const saved = savePersonalBook(book);
-  if (personalPage) drawOrder();
-  if (saved || personalPage) {
-    button.textContent = 'Adicionado';
-    button.disabled = true;
-  }
-  searchStatus.textContent = saved ? 'Livro adicionado à sua estante.'
-    : personalPage ? 'Livro adicionado nesta sessão.' : 'O navegador não conseguiu salvar o livro.';
+function updateFavoriteButton(button, book) {
+  const selected = isFavorite(book);
+  button.setAttribute('aria-pressed', String(selected));
+  const icon = button.querySelector('[aria-hidden]');
+  if (icon) icon.textContent = selected ? '♥' : '♡';
+  const label = button.querySelector('.favorite-label') ?? button;
+  label.textContent = selected ? 'Favoritado' : 'Favoritar';
+  button.setAttribute('aria-label', (selected ? 'Remover dos favoritos: ' : 'Favoritar: ') + book.title);
+}
+
+function toggleFavorite(book) {
+  favoriteBooks = stored('favorites', favoriteBooks);
+  const wasFavorite = isFavorite(book);
+  const updated = wasFavorite
+    ? favoriteBooks.filter(item => item.id !== book.id)
+    : [...favoriteBooks, book];
+  if (!save('favorites', updated)) return 'O navegador não conseguiu atualizar os favoritos.';
+  favoriteBooks = updated;
+  if (favoritesPage) drawOrder();
+  return wasFavorite ? 'Livro removido dos favoritos.' : 'Livro salvo nos favoritos.';
 }
 
 function renderResults(books) {
@@ -403,17 +409,19 @@ function renderResults(books) {
     const author = document.createElement('span');
     author.textContent = book.author;
     summary.append(title, author);
-    const add = document.createElement('button');
-    add.type = 'button';
-    add.disabled = personalBooks.some(item => item.id === book.id);
-    add.textContent = add.disabled ? 'Adicionado' : 'Adicionar';
-    add.setAttribute('aria-label', 'Adicionar ' + book.title + ' à minha estante');
+    const favorite = document.createElement('button');
+    favorite.type = 'button';
+    favorite.className = 'result-favorite';
+    updateFavoriteButton(favorite, book);
     title.addEventListener('click', () => {
       search.close();
       openBook(book);
     });
-    add.addEventListener('click', () => addToPersonal(book, add));
-    item.append(summary, add);
+    favorite.addEventListener('click', () => {
+      searchStatus.textContent = toggleFavorite(book);
+      updateFavoriteButton(favorite, book);
+    });
+    item.append(summary, favorite);
     searchResults.append(item);
   }
 }
@@ -437,7 +445,7 @@ search.querySelector('.search-form').addEventListener('submit', async event => {
   await loadCatalog();
   if (request.signal.aborted || searchRequest !== request) { clearTimeout(timeout); return; }
   const terms = normalize(query).split(' ').filter(Boolean);
-  const local = [...new Map([...catalog, ...personalBooks.map(book => [book.id, book])]).values()].filter(book => {
+  const local = [...new Map([...catalog, ...favoriteBooks.map(book => [book.id, book])]).values()].filter(book => {
     const text = normalize(book.title + ' ' + book.author);
     return terms.length && terms.every(term => text.includes(term));
   });
