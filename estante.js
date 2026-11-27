@@ -3,9 +3,7 @@ const bookcase = document.querySelector('.bookcase');
 const detail = document.querySelector('#livro');
 const search = document.querySelector('#pesquisa');
 const review = detail.querySelector('.review-form');
-const rearrange = document.querySelector('#rearrange');
 const orderStatus = document.querySelector('.order-status');
-const resetOrder = document.querySelector('#reset-order');
 const staticBooks = [...bookcase.querySelectorAll('[data-book]')];
 const originalOrder = staticBooks.map(button => button.dataset.book);
 const buttons = new Map(staticBooks.map(button => [button.dataset.book, button]));
@@ -52,8 +50,8 @@ let ratings = stored('reviews', {});
 const savedOrder = stored('order', []).filter(id => catalog.has(id));
 let order = [...new Set([...savedOrder, ...originalOrder])];
 let activeBook;
-let selected;
-let editing = false;
+let gesture;
+let ignoreClick = false;
 let opening = false;
 
 function newSpine(book) {
@@ -82,30 +80,12 @@ function drawOrder() {
       container.append(row);
     }
     document.querySelector('.empty-shelf').hidden = personalBooks.length > 0;
-    rearrange.disabled = personalBooks.length < 2;
   } else {
     const rows = [...bookcase.querySelectorAll('.books')];
     rows.forEach((row, index) => {
       row.append(...order.slice(index * 11, (index + 1) * 11).map(id => buttons.get(id).closest('li')));
     });
-    resetOrder.hidden = order.every((id, index) => id === originalOrder[index]);
   }
-  for (const button of bookcase.querySelectorAll('[data-book]')) {
-    button.draggable = editing;
-    button.classList.toggle('selected', button.dataset.book === selected);
-    if (editing) button.setAttribute('aria-pressed', String(button.dataset.book === selected));
-    else button.removeAttribute('aria-pressed');
-  }
-}
-
-function setEditing(next) {
-  editing = next;
-  selected = undefined;
-  rearrange.setAttribute('aria-pressed', String(next));
-  rearrange.textContent = next ? 'Concluir' : 'Reorganizar';
-  bookcase.classList.toggle('editing', next);
-  orderStatus.textContent = next ? 'Arraste um livro ou selecione duas lombadas para trocar de lugar.' : '';
-  drawOrder();
 }
 
 function swap(first, second) {
@@ -116,52 +96,86 @@ function swap(first, second) {
   if (a < 0 || b < 0 || a === b) return;
   [list[a], list[b]] = [list[b], list[a]];
   const saved = save(personalPage ? 'personal' : 'order', list);
-  selected = undefined;
   drawOrder();
   orderStatus.textContent = saved ? 'Livros trocados nesta estante.' : 'Ordem alterada nesta sessão. O navegador não conseguiu salvar.';
   [...bookcase.querySelectorAll('[data-book]')].find(button => button.dataset.book === first)?.focus();
 }
 
-rearrange.addEventListener('click', () => setEditing(!editing));
-resetOrder?.addEventListener('click', () => {
-  order = [...originalOrder];
-  const saved = save('order', order);
-  setEditing(false);
-  orderStatus.textContent = saved ? 'Ordem original restaurada.' : 'Ordem restaurada nesta sessão.';
-  rearrange.focus();
-});
-
 bookcase.addEventListener('click', event => {
   const button = event.target.closest('[data-book]');
-  if (!button) return;
+  if (!button || (ignoreClick && event.detail !== 0)) return;
   const id = button.dataset.book;
-  if (!editing) {
-    const book = catalog.get(id) ?? personalBooks.find(item => item.id === id);
-    if (book) openBook(book, button);
-  } else if (selected && selected !== id) {
-    swap(selected, id);
-  } else {
-    selected = selected === id ? undefined : id;
-    drawOrder();
-    [...bookcase.querySelectorAll('[data-book]')].find(item => item.dataset.book === id)?.focus();
-    orderStatus.textContent = selected ? 'Selecione a lombada com que deseja trocar.' : 'Selecione uma lombada para mover.';
-  }
+  const book = catalog.get(id) ?? personalBooks.find(item => item.id === id);
+  if (book) openBook(book, button);
 });
 
-bookcase.addEventListener('dragstart', event => {
+bookcase.addEventListener('pointerdown', event => {
   const button = event.target.closest('[data-book]');
-  if (!editing || !button) return;
-  event.dataTransfer.setData('text/plain', button.dataset.book);
-  event.dataTransfer.effectAllowed = 'move';
+  if (!button || !event.isPrimary || event.button !== 0 || opening) return;
+  ignoreClick = false;
+  const current = { button, id: event.pointerId, x: event.clientX, y: event.clientY };
+  current.timer = setTimeout(() => startDrag(current), 220);
+  gesture = current;
+  button.setPointerCapture?.(event.pointerId);
 });
-bookcase.addEventListener('dragover', event => {
-  if (editing && event.target.closest('[data-book]')) event.preventDefault();
+
+function startDrag(current) {
+  if (gesture !== current || current.ghost) return;
+  clearTimeout(current.timer);
+  const rect = current.button.getBoundingClientRect();
+  const ghost = current.button.cloneNode(true);
+  ghost.classList.add('dragging-book');
+  ghost.setAttribute('aria-hidden', 'true');
+  ghost.tabIndex = -1;
+  ghost.disabled = true;
+  Object.assign(ghost.style, { left: rect.left + 'px', top: rect.top + 'px',
+    width: rect.width + 'px', height: rect.height + 'px' });
+  document.body.append(ghost);
+  current.ghost = ghost;
+  current.button.classList.add('drag-origin');
+  orderStatus.textContent = 'Arraste até outra lombada.';
+}
+
+bookcase.addEventListener('pointermove', event => {
+  const current = gesture;
+  if (!current || current.id !== event.pointerId) return;
+  const dx = event.clientX - current.x;
+  const dy = event.clientY - current.y;
+  if (!current.ghost && Math.hypot(dx, dy) >= 8) startDrag(current);
+  if (!current.ghost) return;
+  current.ghost.style.transform = 'translate(' + dx + 'px,' + dy + 'px) rotate(-6deg)';
+  const target = document.elementFromPoint(event.clientX, event.clientY)?.closest('.bookcase [data-book]');
+  current.target?.classList.remove('drop-target');
+  current.target = target !== current.button ? target : undefined;
+  current.target?.classList.add('drop-target');
 });
-bookcase.addEventListener('drop', event => {
+
+function finishDrag(event, dropped) {
+  const current = gesture;
+  if (!current || current.id !== event.pointerId) return;
+  clearTimeout(current.timer);
+  gesture = undefined;
+  if (!current.ghost) return;
+  ignoreClick = true;
+  const target = dropped && document.elementFromPoint(event.clientX, event.clientY)?.closest('.bookcase [data-book]');
+  current.ghost.remove();
+  current.button.classList.remove('drag-origin');
+  current.target?.classList.remove('drop-target');
+  if (target && target !== current.button) swap(current.button.dataset.book, target.dataset.book);
+  else orderStatus.textContent = 'Movimento cancelado.';
+}
+
+bookcase.addEventListener('pointerup', event => finishDrag(event, true));
+bookcase.addEventListener('pointercancel', event => finishDrag(event, false));
+bookcase.addEventListener('lostpointercapture', event => finishDrag(event, false));
+bookcase.addEventListener('keydown', event => {
   const button = event.target.closest('[data-book]');
-  if (!editing || !button) return;
+  if (!button || !event.altKey || !['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
   event.preventDefault();
-  swap(event.dataTransfer.getData('text/plain'), button.dataset.book);
+  const siblings = [...bookcase.querySelectorAll('[data-book]')];
+  const offset = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -11, ArrowDown: 11 }[event.key];
+  const target = siblings[siblings.indexOf(button) + offset];
+  if (target) swap(button.dataset.book, target.dataset.book);
 });
 
 function setCover(image, url) {
@@ -170,8 +184,43 @@ function setCover(image, url) {
   else image.removeAttribute('src');
 }
 
+const coverButton = detail.querySelector('.front-cover');
+const flap = detail.querySelector('.jacket-flap');
+const model = detail.querySelector('.book-model');
+const coverTitle = coverButton.querySelector('.cover-title');
+
+function setFlap(open) {
+  model.classList.toggle('flap-open', open);
+  flap.inert = !open;
+  coverButton.setAttribute('aria-expanded', String(open));
+  coverButton.setAttribute('aria-label', open ? 'Fechar orelha do livro' : 'Abrir orelha e ler a sinopse');
+}
+
+coverButton.addEventListener('click', async () => {
+  const open = coverButton.getAttribute('aria-expanded') === 'false';
+  setFlap(open);
+  const book = activeBook;
+  const path = book.id.match(/^openlibrary:(\/works\/OL\d+W)$/)?.[1];
+  if (!open || !path || book.description || book.loadingDescription) return;
+  const synopsis = flap.querySelector('.synopsis');
+  book.loadingDescription = true;
+  synopsis.textContent = 'Buscando sinopse…';
+  try {
+    const response = await fetch('https://openlibrary.org' + path + '.json', { signal: AbortSignal.timeout(5000) });
+    if (response.ok) {
+      const data = await response.json();
+      book.description = typeof data.description === 'string' ? data.description : data.description?.value;
+    }
+  } catch {
+    // The flap remains usable while the external catalog is unavailable.
+  } finally {
+    book.loadingDescription = false;
+    if (activeBook === book) synopsis.textContent = book.description || 'Sinopse indisponível para esta edição.';
+  }
+});
 detail.querySelector('.detail-cover').addEventListener('error', event => {
   event.currentTarget.hidden = true;
+  coverTitle.hidden = false;
 });
 
 async function pullBook(button, book) {
@@ -194,11 +243,11 @@ async function pullBook(button, book) {
   document.body.append(model);
   button.classList.add('pulling');
   const animation = model.animate([
-    { transform: 'perspective(650px) translate3d(0,0,0) rotateY(77deg)', opacity: 1 },
-    { transform: 'perspective(650px) translate3d(4px,-19px,55px) rotateY(48deg)', opacity: 1, offset: .42 },
-    { transform: 'perspective(650px) translate3d(' + (innerWidth / 2 - rect.left - width / 2) + 'px,' +
-      (innerHeight / 2 - rect.top - rect.height / 2) + 'px,115px) rotateY(0)', opacity: .2 }
-  ], { duration: 430, easing: 'cubic-bezier(.2,.65,.22,1)' });
+    { transform: 'perspective(700px) translate3d(0,0,0) rotateY(76deg)', opacity: 1 },
+    { transform: 'perspective(700px) translate3d(12px,-22px,70px) rotateY(66deg)', opacity: 1, offset: .32 },
+    { transform: 'perspective(800px) translate3d(' + (innerWidth / 2 - rect.left - width / 2) + 'px,' +
+      (innerHeight / 2 - rect.top - rect.height / 2 - 35) + 'px,110px) rotateY(0) scale(1.35)', opacity: 1 }
+  ], { duration: 480, easing: 'cubic-bezier(.2,.65,.22,1)', fill: 'forwards' });
   try { await animation.finished; } catch { /* A cancelled animation still opens the book. */ }
   finally {
     model.remove();
@@ -213,10 +262,16 @@ async function openBook(book, fromSpine) {
   opening = false;
   activeBook = book;
   detail.querySelector('h2').textContent = book.title;
-  detail.querySelector('.author').textContent = book.author;
-  detail.querySelector('.synopsis').textContent = book.description ?? '';
+  flap.querySelector('h3').textContent = book.title;
+  flap.querySelector('.author').textContent = book.author;
+  flap.querySelector('.synopsis').textContent = book.description || 'Sinopse indisponível para esta edição.';
   setCover(detail.querySelector('.detail-cover'), book.cover);
-  const link = detail.querySelector('.buy');
+  coverTitle.textContent = book.title;
+  coverTitle.hidden = Boolean(book.cover);
+  const binding = fromSpine ? getComputedStyle(fromSpine).getPropertyValue('--binding').trim() : '';
+  model.style.setProperty('--jacket-color', binding || '#365b84');
+  setFlap(false);
+  const link = flap.querySelector('.buy');
   link.href = book.url;
   link.textContent = book.linkLabel ?? 'Buscar na Amazon';
   const current = ratings[book.id] ?? {};
@@ -241,7 +296,7 @@ document.querySelector('#remove-book').addEventListener('click', () => {
   personalBooks = personalBooks.filter(book => book.id !== activeBook.id);
   const saved = save('personal', personalBooks);
   detail.close();
-  setEditing(false);
+  drawOrder();
   orderStatus.textContent = saved ? 'Livro removido da sua estante.' : 'Livro removido nesta sessão.';
   document.querySelector('.add-books')?.focus();
 });
@@ -275,7 +330,8 @@ async function externalSearch(query, signal) {
         if (!response.ok) throw new Error('Apple Books indisponível');
         const data = await response.json();
         return data.results.filter(item => item.trackId && item.trackName).map(item => externalBook(
-          'apple:' + item.trackId, item.trackName, item.artistName ?? '', '', item.artworkUrl100
+          'apple:' + item.trackId, item.trackName, item.artistName ?? '',
+          item.description?.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(), item.artworkUrl100
         ));
       })
   ];

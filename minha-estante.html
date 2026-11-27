@@ -18,20 +18,32 @@
     <div class="constellation" aria-hidden="true">✦ <span>☾</span> ✧</div>
     <h1>Minha estante</h1>
     <p>Monte uma estante com seus livros e organize do seu jeito.</p>
-    <div class="shelf-actions"><button id="rearrange" type="button" aria-pressed="false">Reorganizar</button><button class="search-toggle add-books" type="button">Adicionar livros</button></div>
-    <p class="order-status" role="status"></p>
+    <div class="shelf-actions"><button class="search-toggle add-books" type="button">Adicionar livros</button></div>
+    <p class="order-status sr-only" role="status"></p>
   </div>
   <section class="bookcase personal-case" aria-label="Meus livros">
-    <div class="shelf-ornaments" aria-hidden="true"><span class="star-ornament">✦</span><span class="moon-ornament"></span><span class="cloud-ornament"></span></div>
+    <div class="shelf-ornaments" aria-hidden="true">
+      <div class="corner-display"><span class="butterfly"></span><span class="display-books"></span></div>
+      <div class="sky-ornaments"><span class="star-ornament">✦</span><span class="moon-ornament"></span><span class="cloud-ornament"></span></div>
+      <div class="corner-display right-display"><span class="vase"></span></div>
+    </div>
     <p class="empty-shelf">Sua estante está vazia. Pesquise um título para adicionar seu primeiro livro.</p>
     <div class="personal-books"></div>
   </section>
 </main>
 <dialog id="livro" aria-labelledby="livro-titulo">
   <form method="dialog"><button class="close" aria-label="Fechar detalhes" autofocus>×</button></form>
-  <div class="book-details">
-    <img class="detail-cover" alt="">
-    <div class="detail-text"><h2 id="livro-titulo"></h2><p class="author"></p><p class="synopsis"></p><a class="button buy"></a></div>
+  <h2 id="livro-titulo" class="sr-only"></h2>
+  <div class="book-model">
+    <div class="paper-block" aria-hidden="true"></div>
+    <section class="jacket-flap" id="jacket-flap" aria-label="Orelha do livro" inert>
+      <div class="flap-copy"><h3></h3><p class="author"></p><p class="synopsis"></p><a class="buy"></a></div>
+    </section>
+    <button type="button" class="front-cover" aria-expanded="false" aria-controls="jacket-flap" aria-label="Abrir orelha e ler a sinopse">
+      <img class="detail-cover" alt="">
+      <span class="cover-title" hidden></span>
+      <span class="inside-cover" aria-hidden="true"></span>
+    </button>
   </div>
   <form class="review-form">
     <fieldset>
