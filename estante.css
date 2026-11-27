@@ -144,17 +144,6 @@ h1 { margin: .1em 0 .2em; font: 700 clamp(1.75rem, min(6vw, 8svh), 4.5rem)/1.05 
 .book-spine::after { bottom: .5rem; }
 .book-spine span { writing-mode: vertical-rl; text-align: center; }
 .book-spine:hover, .book-spine:focus-visible { z-index: 1; transform: translateY(-6px); }
-.book:nth-child(3n + 2) .book-spine { height: min(calc(var(--height) * 1.64), 49svh); }
-.book:nth-child(3n) .book-spine { height: min(calc(var(--height) * 1.43), 43svh); }
-.book-spine[data-book="codigo-do-amor"] { --binding: #ab3453; --width: 3rem; }
-.book-spine[data-book="quase-inimigos"] { --binding: #7e254f; --width: 3.75rem; }
-.book-spine[data-book="o-acordo"] { --binding: #943d70; }
-.book-spine[data-book="todos-os-garotos"] { --binding: #e9d7b9; --lettering: #3b2e31; --height: 14.75rem; }
-.book-spine[data-book="melhor-do-que-nos-filmes"] { --binding: #e6b633; --lettering: #26334c; --width: 3.15rem; }
-.book-spine[data-book="a-ultima-carta"] { --binding: #c7d3a8; --lettering: #2f3e2e; --width: 3.9rem; }
-.book-spine[data-book="o-erro"] { --binding: #34776e; --height: 12.8rem; }
-.book-spine[data-book="nao-e-como-nos-filmes"] { --binding: #514178; --width: 3.6rem; }
-.book-spine[data-book="um-ano-solitario"] { --binding: #262535; --height: 13.4rem; --width: 2.95rem; }
 dialog {
   width: min(630px, calc(100% - 1.5rem));
   max-height: calc(100% - 1.5rem);
@@ -199,3 +188,92 @@ dialog::backdrop { background: #0c1c3b9c; }
 @media (prefers-reduced-motion: reduce) {
   .book-spine { transition: none; }
 }
+
+/* One cabinet, with three shelves sized to the available viewport. */
+body { height: 100svh; grid-template-rows: auto minmax(0, 1fr); }
+main { min-height: 0; }
+.intro { padding-block: clamp(.3rem, 1.8svh, 1rem); }
+h1 { font-size: clamp(1.65rem, min(5vw, 6svh), 3.65rem); }
+.bookcase {
+  min-height: 0;
+  grid-template-rows: clamp(1rem, 5svh, 2.5rem) repeat(3, minmax(0, 1fr));
+  padding-top: clamp(.45rem, 1.6svh, .9rem);
+}
+.shelf-ornaments {
+  font-size: clamp(.85rem, 3svh, 1.65rem);
+  pointer-events: none;
+}
+.books {
+  position: relative;
+  align-items: stretch;
+  min-height: 0;
+  padding-top: clamp(.2rem, 1.1svh, .65rem);
+  background: linear-gradient(180deg, #89614320, transparent 28%);
+}
+.books:first-of-type { background: none; }
+.book {
+  display: flex;
+  align-items: flex-end;
+  flex: 0 1 clamp(1.4rem, 6vw, 4.7rem);
+  --shelf-height: 96%;
+}
+.book:nth-child(3n + 2) { --shelf-height: 100%; }
+.book:nth-child(3n) { --shelf-height: 91%; }
+.books .book-spine {
+  width: 100%;
+  height: var(--shelf-height);
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(.25rem, 1.5svh, .95rem) 0;
+  font-size: clamp(.7rem, min(2.7vw, 2.3svh), 1rem);
+}
+.book-spine span {
+  display: block;
+  max-height: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.book-spine::before { top: .28rem; }
+.book-spine::after { bottom: .28rem; }
+@media (max-width: 480px) {
+  .books { padding-inline: .15rem; }
+  .book { flex-basis: clamp(1.4rem, 8vw, 2.4rem); }
+  .group-start { margin-inline-start: 2px; }
+}
+@media (max-height: 450px) {
+  .intro p { font-size: .9rem; }
+  .book-spine::before, .book-spine::after { display: none; }
+}
+.book-spine[data-book="quase-inimigos"] { --binding: #83244d; }
+.book-spine[data-book="o-acordo"] { --binding: #913963; }
+.book-spine[data-book="codigo-do-amor"] { --binding: #a72c50; }
+.book-spine[data-book="mil-vezes-amor"] { --binding: #a63870; }
+.book-spine[data-book="vermelho-branco-azul"] { --binding: #a62e43; }
+.book-spine[data-book="razao-do-amor"] { --binding: #a33a59; }
+.book-spine[data-book="farsa-na-espanha"] { --binding: #aa473a; }
+.book-spine[data-book="amor-teoricamente"] { --binding: #eca650; --lettering: #232b38; }
+.book-spine[data-book="melhor-do-que-nos-filmes"] { --binding: #e5b434; --lettering: #232b38; }
+.book-spine[data-book="imperfeitos"] { --binding: #e2bd45; --lettering: #232b38; }
+.book-spine[data-book="todos-os-garotos"] { --binding: #ead7b9; --lettering: #232b38; }
+.book-spine[data-book="culpa-estrelas"] { --binding: #17668d; }
+.book-spine[data-book="hipotese-do-amor"] { --binding: #365c86; }
+.book-spine[data-book="ps-ainda-amo-voce"] { --binding: #417789; }
+.book-spine[data-book="quebrando-o-gelo"] { --binding: #b7d9e8; --lettering: #232b38; }
+.book-spine[data-book="verao-que-mudou"] { --binding: #8ccee0; --lettering: #232b38; }
+.book-spine[data-book="nick-e-charlie"] { --binding: #4d8093; }
+.book-spine[data-book="teto-para-dois"] { --binding: #a9d9cb; --lettering: #232b38; }
+.book-spine[data-book="o-erro"] { --binding: #568a80; }
+.book-spine[data-book="radio-silencio"] { --binding: #308375; }
+.book-spine[data-book="heartstopper"] { --binding: #426d5c; }
+.book-spine[data-book="evelyn-hugo"] { --binding: #006e58; }
+.book-spine[data-book="tudo-inacabado"] { --binding: #bdd6ce; --lettering: #232b38; }
+.book-spine[data-book="a-ultima-carta"] { --binding: #c7d3a8; --lettering: #232b38; }
+.book-spine[data-book="agora-e-para-sempre"] { --binding: #ded5bd; --lettering: #232b38; }
+.book-spine[data-book="como-eu-era"] { --binding: #e7d7bc; --lettering: #232b38; }
+.book-spine[data-book="cinco-passos"] { --binding: #e4e7e5; --lettering: #232b38; }
+.book-spine[data-book="todas-imperfeicoes"] { --binding: #d4e2ef; --lettering: #232b38; }
+.book-spine[data-book="assim-que-acaba"] { --binding: #d9bacb; --lettering: #232b38; }
+.book-spine[data-book="sem-amor"] { --binding: #79547f; }
+.book-spine[data-book="nao-e-como-nos-filmes"] { --binding: #514178; }
+.book-spine[data-book="um-ano-solitario"] { --binding: #262535; }
