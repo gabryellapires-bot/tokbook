@@ -13,7 +13,7 @@ for (const cover of document.querySelectorAll('[data-book]')) {
     heading.textContent = title.textContent;
     title.replaceWith(heading);
 
-    detailCover.src = cover.querySelector('img').src;
+    detailCover.src = cover.dataset.cover;
     dialog.showModal();
   });
 }
